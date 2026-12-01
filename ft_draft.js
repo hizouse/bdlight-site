@@ -6,4 +6,5 @@ window.FT_DRAFT = [
   {pin: 1722, name: 'A.J. Ewing', to: 13, from: 13, rd: 49, pk: 3},
   {pin: 422, name: 'Samuel Basallo', to: 16, from: 10, rd: 49, pk: 4},
   {pin: 746, name: 'Theo Gillen', to: 19, from: 10, rd: 49, pk: 5},
+  {pin: 540, name: 'Curtis Mead', to: 6, from: 6, rd: 49, pk: 6},
 ];
