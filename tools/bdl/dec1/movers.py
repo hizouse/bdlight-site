@@ -27,7 +27,7 @@ PF = {}
 for r in d:
     g = lambda k: float(r[k]) / 100
     PF[CLUB[r['name_display_club']]] = (g('index_obp'), .40 * g('index_1b') + .21 * g('index_2b') + .02 * g('index_3b') + .37 * g('index_hr'))
-PF.setdefault('ATH', (1.0, 1.0))   # Sutter Health Park: no 3-yr factor yet, treat as neutral
+PF['ATH'] = (1.060, 1.097)   # Sutter Health Park: 2025-26 Savant factors (OBP 1.09, SLG 1.146) regressed 1/3 toward neutral
 assert len(PF) == 30, sorted(PF)
 def half(x): return 1 + (x - 1) / 2
 
