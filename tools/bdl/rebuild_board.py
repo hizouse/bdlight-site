@@ -13,6 +13,19 @@ for i, r in enumerate(recs):
         val, lab, best = hitter_value(L[r['pin']], ix, pr); tail = r['rest'][r['rest'].index(','):] if ',' in r['rest'] else ''
         moved.append((r['nm'], r['val'], round(val, 1))); r['raw'] = val; r['val'] = round(val, 1); r['rest'] = ' ' + lab + tail
         if r['prot'] and any(x[ix['Pos']] == 'SS' for x in L[r['pin']]): r['ss'] = False   # shade unused for protected cells
+# pitchers: starters (r) = average of Steamer and Steamer600 RA9-WAR, relievers (p) = Steamer600 RA9-WAR, from the FT Pitchers page
+QH = open(f'{SITE}/scoresheet_ft_pitchers.html').read(); QC, QD, qix = cd(QH); QP = json.loads(re.search(r'const PIN=(\[.*?\]);', QH, re.S).group(1))
+PV = {pin: x for pin, x in zip(QP, QD)}; pmoved = 0
+for r in recs:
+    x = PV.get(r['pin'])
+    if x is None or r['kind'] not in ('r', 'p'): continue
+    nv = x[qix['Avg RA9-WAR']] if r['kind'] == 'r' else x[qix['S600 RA9-WAR']]
+    if nv is None: continue
+    if round(nv, 1) != r['val']: pmoved += 1
+    r['val'] = round(nv, 1); r['raw'] = nv
+    r['rest'] = re.sub(r', IP \d+', '', r['rest'])
+    if r['kind'] == 'r' and x[qix['IP']] is not None and x[qix['IP']] < 100: r['rest'] += f", IP {x[qix['IP']]}"
+print('pitcher values changed', pmoved)
 # newly qualifying hitters (2.6+ or top 12 at a fielding position), with board name, 2026 fWAR if 2.0+, age on Nov 1 2026
 ADD = {'Casey Schmitt': ('', 27), 'Vinnie Pasquantino': ('', 29), 'Kody Clemens': (", '26 2.5", 30), 'Ryan Jeffers': (", '26 2.6", 29), 'Luke Adams': ('', 22)}
 onboard = {r['pin'] for r in recs}
@@ -77,7 +90,7 @@ t0 = b.index('<table'); body = b.index('<tbody>', t0) + 7; poached = b.index('<t
 assert b[body:poached].count('<tr') > 0
 old_n = b[body:poached].count('data-pin')
 b = b[:body] + ''.join(out) + b[poached:]
-m = re.search(r'(\d+) players\. Built Nov \d+, 2026', b); assert m and int(m.group(1)) == old_n, (m and m.group(0), old_n)
+m = re.search(r'(\d+) players\. Built (?:Nov|Dec) \d+, 2026', b); assert m and int(m.group(1)) == old_n, (m and m.group(0), old_n)
 b = b.replace(m.group(0), f'{len(recs)} players. Built {DAY}, 2026')
 old_txt = 'bdlight.net Scoresheet 2027 VORP 20 (current rankings) on the WAR scale'   # first-run text swap; no-op once done
 b = b.replace('<span style="--c:#F8CBAD">BA Top 50 prospect</span>', '<span style="--c:#F8CBAD">Top prospect (FT Prospects page)</span>')

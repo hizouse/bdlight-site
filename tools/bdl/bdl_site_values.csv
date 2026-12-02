@@ -264,7 +264,7 @@ mlbam,Player,OBP,SLG
 650559,Bryan De La Cruz,0.3,0.387
 650859,Luis Rengifo,0.318,0.368
 650907,René Pinto,0.268,0.362
-650968,Yohel Pozo,0.268,0.362
+650968,Yohel Pozo,0.271,0.351
 651016,Matt Lloyd,0.287,0.339
 655316,Andruw Monasterio,0.307,0.38
 656180,Riley Adams,0.287,0.36
@@ -291,13 +291,13 @@ mlbam,Player,OBP,SLG
 656883,Jakson Reetz,0.287,0.357
 656896,Emmanuel Rivera,0.303,0.344
 656941,Kyle Schwarber,0.342,0.48
-656976,Pavin Smith,0.317,0.38
+656976,Pavin Smith,0.314,0.378
 657041,Lane Thomas,0.313,0.393
 657051,Nicholas Torres,0.278,0.332
 657061,Cole Tucker,0.299,0.351
 657077,Alex Verdugo,0.321,0.394
 657088,Forrest Wall,0.297,0.329
-657136,Connor Wong,0.303,0.373
+657136,Connor Wong,0.3,0.367
 657193,Eddy Alvarez,0.276,0.322
 657212,Evan Edwards,0.29,0.361
 657247,Brian O'Keefe,0.274,0.347
@@ -348,11 +348,11 @@ mlbam,Player,OBP,SLG
 663656,Kyle Tucker,0.353,0.442
 663662,Daz Cameron,0.3,0.388
 663697,Jonathan India,0.331,0.385
-663698,Joey Bart,0.324,0.381
+663698,Joey Bart,0.321,0.381
 663714,Matt Kroon,0.294,0.365
 663728,Cal Raleigh,0.317,0.473
 663731,Connor Kaiser,0.269,0.308
-663743,Nick Fortes,0.296,0.377
+663743,Nick Fortes,0.308,0.38
 663757,Trent Grisham,0.339,0.43
 663796,Coco Montes,0.28,0.334
 663837,Matt Vierling,0.312,0.407
@@ -440,7 +440,7 @@ mlbam,Player,OBP,SLG
 666194,Cooper Johnson,0.278,0.342
 666197,Grae Kessinger,0.279,0.315
 666198,Carter Kieboom,0.296,0.346
-666211,Taylor Trammell,0.295,0.396
+666211,Taylor Trammell,0.296,0.393
 666310,Bo Naylor,0.302,0.413
 666386,Archer Brookman,0.282,0.327
 666397,Edouard Julien,0.327,0.352
@@ -488,7 +488,7 @@ mlbam,Player,OBP,SLG
 668876,Zach Humphreys,0.287,0.324
 668885,Austin Martin,0.337,0.357
 668901,Mark Vientos,0.301,0.412
-668904,Royce Lewis,0.294,0.43
+668904,Royce Lewis,0.288,0.436
 668930,Brice Turang,0.355,0.423
 668939,Adley Rutschman,0.334,0.426
 668942,Josh Rojas,0.291,0.337
@@ -552,7 +552,7 @@ mlbam,Player,OBP,SLG
 669899,Ryan Ward,0.306,0.421
 669911,Michael Toglia,0.285,0.375
 670032,Nicky Lopez,0.306,0.295
-670042,Luke Raley,0.307,0.404
+670042,Luke Raley,0.31,0.409
 670076,Lyle Lin,0.296,0.358
 670092,Trenton Brooks,0.305,0.351
 670097,Zack Short,0.283,0.312
@@ -614,7 +614,7 @@ mlbam,Player,OBP,SLG
 672515,Gabriel Moreno,0.354,0.441
 672537,Dalvy Rosario,0.277,0.35
 672569,Gustavo Campero,0.307,0.369
-672580,Maikel Garcia,0.338,0.419
+672580,Maikel Garcia,0.321,0.398
 672613,Eliezer Alfonzo,0.298,0.346
 672635,Luis Mieses,0.283,0.369
 672640,Otto Lopez,0.337,0.426
@@ -676,8 +676,8 @@ mlbam,Player,OBP,SLG
 676551,Brewer Hicklen,0.291,0.355
 676560,Hemmanuel Rosario,0.306,0.393
 676566,Shawn Ross,0.259,0.343
-676572,Eric Wagaman,0.304,0.394
-676609,José Caballero,0.291,0.352
+676572,Eric Wagaman,0.304,0.41
+676609,José Caballero,0.279,0.334
 676632,Bligh Madris,0.29,0.364
 676667,Justin Connell,0.309,0.382
 676679,Luis Vázquez,0.281,0.355
@@ -690,7 +690,7 @@ mlbam,Player,OBP,SLG
 676812,Carson McCusker,0.268,0.347
 676882,Chandler Seagle,0.265,0.323
 676896,Chris Roller,0.28,0.349
-676914,Davis Schneider,0.32,0.403
+676914,Davis Schneider,0.32,0.399
 676939,Jimmy Herron,0.293,0.347
 676946,Matthew Batten,0.272,0.323
 677007,Josh Breaux,0.275,0.344
@@ -706,7 +706,7 @@ mlbam,Player,OBP,SLG
 677570,Aaron Bracho,0.296,0.37
 677578,Carlos Rodríguez,0.311,0.338
 677587,Brayan Rocchio,0.311,0.381
-677588,José Tena,0.315,0.393
+677588,José Tena,0.317,0.4
 677592,Everson Pereira,0.291,0.38
 677594,Julio Rodríguez,0.329,0.465
 677595,Ronny Mauricio,0.287,0.415
@@ -739,7 +739,7 @@ mlbam,Player,OBP,SLG
 678489,Jorge Barrosa,0.291,0.346
 678545,Osleivis Basabe,0.296,0.37
 678554,Curtis Mead,0.336,0.432
-678577,Junior Perez,0.267,0.373
+678577,Junior Perez,0.267,0.385
 678636,Orlando Martinez,0.29,0.324
 678662,Ezequiel Tovar,0.295,0.432
 678706,Reivaj Garcia,0.292,0.344
@@ -798,9 +798,9 @@ mlbam,Player,OBP,SLG
 680757,Steven Kwan,0.349,0.349
 680769,CJ Alexander,0.274,0.356
 680775,Jacob Campbell,0.293,0.366
-680776,Jarren Duran,0.312,0.426
+680776,Jarren Duran,0.301,0.418
 680777,Ryan Jeffers,0.343,0.442
-680779,Henry Davis,0.296,0.399
+680779,Henry Davis,0.297,0.409
 680810,Quincy Hamilton,0.285,0.353
 680815,Damon Dues,0.309,0.37
 680837,Ryan Fitzgerald,0.295,0.352
@@ -994,7 +994,7 @@ mlbam,Player,OBP,SLG
 683735,Will Holland,0.294,0.361
 683737,Michael Busch,0.342,0.426
 683748,Victor Mesa Jr.,0.318,0.456
-683766,Christian Koss,0.283,0.34
+683766,Christian Koss,0.28,0.349
 683770,Will Robertson,0.274,0.351
 683887,Darlyn Montero,0.298,0.378
 683953,Travis Bazzana,0.331,0.406
@@ -1048,7 +1048,7 @@ mlbam,Player,OBP,SLG
 686531,Andre Lipcius,0.293,0.377
 686540,Owen Cobb,0.281,0.336
 686541,Drew Compton,0.29,0.332
-686551,Christian Cairo,0.305,0.33
+686551,Christian Cairo,0.307,0.326
 686554,Oliver Dunn,0.28,0.316
 686555,Isaac Collins,0.33,0.383
 686611,Dylan Crews,0.312,0.423
@@ -1113,7 +1113,7 @@ mlbam,Player,OBP,SLG
 687340,Kiko Romero,0.304,0.38
 687357,Jack Scanlon,0.305,0.384
 687363,Victor Scott II,0.297,0.319
-687394,Jack Brannigan,0.288,0.37
+687394,Jack Brannigan,0.288,0.377
 687401,Joey Ortiz,0.318,0.393
 687428,Peyton Holt,0.299,0.378
 687431,Hudson Head,0.287,0.364
@@ -1209,7 +1209,7 @@ mlbam,Player,OBP,SLG
 689984,Zach Arnold,0.278,0.35
 690022,Ryan Ritter,0.306,0.357
 690053,Chris Sargent,0.286,0.37
-690291,Jace Jung,0.31,0.373
+690291,Jace Jung,0.31,0.369
 690443,Mike Antico,0.282,0.332
 690448,Mike Jarvis,0.256,0.29
 690469,Kyle Hayes,0.291,0.345
@@ -1475,7 +1475,7 @@ mlbam,Player,OBP,SLG
 694362,Blake Dunn,0.32,0.349
 694369,Cole Foster,0.291,0.369
 694371,Tommy Troy,0.313,0.366
-694374,Tim Tawa,0.303,0.408
+694374,Tim Tawa,0.302,0.398
 694376,Shay Whitcomb,0.283,0.378
 694377,Nick Yorke,0.307,0.372
 694378,Jacob Gonzalez,0.299,0.396
@@ -2133,7 +2133,7 @@ mlbam,Player,OBP,SLG
 801406,Jared Dickey,0.296,0.33
 801427,Alex Fernandes,0.318,0.395
 801430,Brayden Jobert,0.294,0.364
-801442,Jack Pineda,0.304,0.361
+801442,Jack Pineda,0.307,0.36
 801460,Maykel Minoso,0.316,0.413
 801464,Andrew Pintar,0.291,0.333
 801471,Austin Deming,0.297,0.388
@@ -2479,7 +2479,7 @@ mlbam,Player,OBP,SLG
 807740,Luke Shliger,0.321,0.39
 807742,Colton Ledbetter,0.278,0.34
 807746,Kade Kern,0.299,0.381
-807747,Rikuu Nishida,0.33,0.244
+807747,Rikuu Nishida,0.347,0.267
 807751,Ethan O'Donnell,0.282,0.315
 807759,Estarling Mercado,0.303,0.385
 807799,Masataka Yoshida,0.332,0.393
