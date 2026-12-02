@@ -20,4 +20,8 @@ window.FT_DRAFT = [
   {pin: 640, name: 'Byron Buxton', to: 15, from: 4, rd: 49, pk: 17},
   {pin: 402, name: 'Alejandro Kirk', to: 17, from: 12, rd: 49, pk: 18},
   {pin: 133, name: 'Trey Yesavage', to: 12, from: 11, rd: 49, pk: 19},
+  {pin: 1629, name: 'Alec Burleson', to: 18, from: 2, rd: 49, pk: 20},
+  {pin: 630, name: 'Cody Bellinger', to: 24, from: 17, rd: 49, pk: 21},
+  {pin: 1672, name: 'Garrett Mitchell', to: 18, from: 2, rd: 49, pk: 22},
+  {pin: 522, name: 'Sam Antonacci', to: 4, from: 4, rd: 49, pk: 23},
 ];
