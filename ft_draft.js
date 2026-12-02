@@ -15,4 +15,9 @@ window.FT_DRAFT = [
   {pin: 1612, name: 'Seiya Suzuki', to: 15, from: 20, rd: 49, pk: 12},
   {pin: 1595, name: 'Josuar Gonzalez', to: 12, from: 23, rd: 49, pk: 13},
   {pin: 501, name: 'Luke Keaschall', to: 22, from: 19, rd: 49, pk: 14},
+  {pin: 318, name: 'Grant Taylor', to: 18, from: 1, rd: 49, pk: 15},
+  {pin: 611, name: 'Dax Kilby', to: 10, from: 13, rd: 49, pk: 16},
+  {pin: 640, name: 'Byron Buxton', to: 15, from: 4, rd: 49, pk: 17},
+  {pin: 402, name: 'Alejandro Kirk', to: 17, from: 12, rd: 49, pk: 18},
+  {pin: 133, name: 'Trey Yesavage', to: 12, from: 11, rd: 49, pk: 19},
 ];
