@@ -27,4 +27,10 @@ window.FT_DRAFT = [
   {pin: 744, name: 'Lazaro Montes', to: 21, from: 8, rd: 49, pk: 24},
   {pin: 455, name: 'Vinnie Pasquantino', to: 4, from: 8, rd: 50, pk: 1},
   {pin: 1475, name: 'Javier Sanoja', to: 18, from: 17, rd: 50, pk: 2},
+  {pin: 156, name: 'Gerrit Cole', to: 24, from: 9, rd: 50, pk: 3},
+  {pin: 404, name: 'Ryan Jeffers', to: 1, from: 1, rd: 50, pk: 4},
+  {pin: 496, name: 'Cole Young', to: 12, from: 12, rd: 50, pk: 5},
+  {pin: 626, name: 'Steven Kwan', to: 17, from: 22, rd: 50, pk: 6},
+  {pin: 1078, name: 'Max Meyer', to: 23, from: 11, rd: 50, pk: 7},
+  {pin: 13, name: 'Jacob deGrom', to: 10, from: 9, rd: 50, pk: 8},
 ];
