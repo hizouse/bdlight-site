@@ -2,7 +2,7 @@
   projections_h.html           BDL OBP/SLG/OPS, Blend, Δ OPS, Rk
   scoresheet.html              OBP/SLG/OPS (blend), Adj OPS, VORP 20, Rk, Pos Rk   (replacement levels recomputed)
   scoresheet_ft_hitters.html   same as Rankings (row order kept: PIN/PROT arrays are indexed by row)
-  scoresheet_ft.html           FT poach board hitter values/bands, via rebuild_board.py
+  scoresheet_ft_poach.html     FT poach board hitter values/bands, via rebuild_board.py
 Steamer600 numbers on the pages are left as they are.
 usage: python refresh_projections.py SITE_DIR NEW_proj2027_raw.pkl "Nov 18" [OLD_proj2027_raw.pkl]
 BDL values = BDL_OBP/SLG from the BDL pipeline's data/proj2027_raw.pkl (all hitters, not just the exported CSV's), shifted to Steamer's

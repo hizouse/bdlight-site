@@ -80,7 +80,7 @@ function applyW(){
  const one=LG!=='MLB',N1=one?11:21,NO=one?31:61;const rep={};['C','1B','2B','3B','SS','OF'].forEach(p=>{const v=D.filter(r=>r[po]===p&&(LG==='MLB'||lgOf(r)===LG)).map(r=>r[a]).sort((x,y)=>y-x);const n=p==='OF'?NO:N1;rep[p]=v[Math.min(n,v.length)-1];});
  rep.DH=rep['1B'];
  D.forEach(r=>{r[vp]=Math.round((r[a]-rep[r[po]])*1000)/1000;});
- const nm=W===1?['OPS','Adj OPS']:['mOPS','Adj mOPS'];
+ const nm=W===1?['OPS','Adj OPS']:['mOPS','aOPS'];
  const ths=document.querySelectorAll('#t thead th');ths[o].textContent=nm[0];ths[a].textContent=nm[1];ths[vp].textContent=one?'VORP 10':'VORP 20';ths[vp].title=`Adj value minus the Adj value of the ${N1}${N1===11?'th':'st'}-ranked line at this position (${NO}st for OF; DH uses 1B) among ${one?LG+' players (free agents shown but not counted)':'all players'}, on the selected scale`;
  document.getElementById('repl').innerHTML=['C','1B','2B','3B','SS','OF'].map(p=>`<b>${p}</b> ${p==='OF'?NO+'st':N1+(N1===11?'th':'st')} ${rep[p].toFixed(3).replace(/^0/,'')}`).join(' · ')+` (${nm[1]}${one?', '+LG+' only':''})`;
  document.getElementById('mlb').value=LG;

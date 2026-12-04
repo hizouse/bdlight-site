@@ -2,7 +2,7 @@
 Pitchers, protections, names, and anyone already listed stay as they are; hitters who newly qualify are added."""
 import sys, re, json, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from boardlib import *
-SITE = sys.argv[1]; DAY = sys.argv[2] if len(sys.argv) > 2 else 'Nov 16'; b = open(f'{SITE}/scoresheet_ft.html').read(); rows, recs = parse_board(b)
+SITE = sys.argv[1]; DAY = sys.argv[2] if len(sys.argv) > 2 else 'Nov 16'; b = open(f'{SITE}/scoresheet_ft_poach.html').read(); rows, recs = parse_board(b)
 L, ix, D = lines_by_pin(open(f'{SITE}/scoresheet_ft_hitters.html').read()); pr = posranks(D, ix)
 SSC = ('#6B8E23', '#D4E79E', '#F4C64E', '#E8D5BE')
 moved = []
@@ -96,5 +96,5 @@ old_txt = 'bdlight.net Scoresheet 2027 VORP 20 (current rankings) on the WAR sca
 b = b.replace('<span style="--c:#F8CBAD">BA Top 50 prospect</span>', '<span style="--c:#F8CBAD">Top prospect (FT Prospects page)</span>')
 b = b.replace('BA Top 50 prospects by rank, then starters Steamer projects for under 100 MLB IP.', 'top prospects (everyone on the <a href="scoresheet_ft_prospects.html">FT Prospects</a> page: BA top 50, or top 30 for FanGraphs or any BDL Prospect Ranks list), ordered by that page&rsquo;s combined rank and tagged Comb, then starters Steamer projects for under 100 MLB IP.')
 b = b.replace(old_txt, 'bdlight.net Scoresheet 2027 VORP 20 (current rankings, which use the Steamer600/BDL blend from the <a href="projections_h.html">BDL H Projections</a> page) on the WAR scale')
-open(f'{SITE}/scoresheet_ft.html', 'w').write(b)
+open(f'{SITE}/scoresheet_ft_poach.html', 'w').write(b)
 print('cells', old_n, '->', len(recs), 'rows per band', nrows, '| hitters revalued', len(moved), 'changed', sum(a != c for _, a, c in moved))
