@@ -3,7 +3,8 @@
 
 Usage: python3 tools/ft_roster.py SITE_DIR PROJ_DIR "Dec 3"
   SITE_DIR  bdlight-site checkout (reads scoresheet_ft_hitters.html, projections_h.html,
-            scoresheet_ft_prospects.html, ft_draft.js, tools/bdl/pitching/bdl_pitcher_era_2027.csv)
+            scoresheet_ft_prospects.html, ft_draft.js, tools/bdl/pitching/bdl_pitcher_era_2027.csv,
+            tools/platoon/ss_platoon_projection_2027.csv)
   PROJ_DIR  folder with BL_Players_2026.tsv and the FanGraphs JSON pulls
             (bat_steamer.json, bat_steamer600.json, pit_steamer.json, pit_steamer600.json)
 The roster itself (pins) is ROSTER below: the draft sheet's Team 18 rows after the poach draft.
@@ -37,7 +38,7 @@ ADD = {p['pin']: p for p in ADDED}
 
 def status(pin):
     if pin in PROT: return 'Protected'
-    if pin in ADD: a = ADD[pin]; return f"Poached {a['rd']}.{a['pk']} from T{a['frm']}"
+    if pin in ADD: a = ADD[pin]; return f"Poached {a['rd']}.{a['pk']}"
     return 'Kept'
 
 def scls(pin):
@@ -59,6 +60,16 @@ BST, B600, PST, P600 = byid('bat_steamer.json'), byid('bat_steamer600.json'), by
 def mlbam(pin):
     m = SS[pin]['MLBAM']; return int(m) if m else None
 
+# --- projected 2027 Scoresheet platoon adjustments (points; tools/platoon/project_platoon.py) -----------
+PLAT = {int(r['MLBAM']): {k: int(r[k]) for k in ('OBvR', 'SLvR', 'OBvL', 'SLvL')}
+        for r in csv.DictReader(open(f'{SITE}/tools/platoon/ss_platoon_projection_2027.csv'))}
+def platoon(pin, o, a, W):
+    """OR/TR vs RHP and vs LHP: OR and TR plus (OBP weight x OBP adj + SLG adj)/1000 for that pitcher hand."""
+    p = PLAT.get(mlbam(pin) or 0)
+    if not p: return dict(orr=None, orl=None, trr=None, trl=None)
+    dr = (W * p['OBvR'] + p['SLvR']) / 1000; dl = (W * p['OBvL'] + p['SLvL']) / 1000
+    return dict(orr=round(o + dr, 3), orl=round(o + dl, 3), trr=round(a + dr, 3), trl=round(a + dl, 3))
+
 # --- FT hitters page (rankings lines, base OBP weight 1.0) -----------------
 fh = open(f'{SITE}/scoresheet_ft_hitters.html').read()
 HC, HD, HP = rx('C', fh), rx('D', fh), rx('PIN', fh)
@@ -73,16 +84,13 @@ def vals(b, W):
     df = None if b[IX['Def adj']] is None else round(b[IX['Def adj']] * (KW if b[IX['Pos']] == 'C' else KD), 3)
     a = round(o + (sb or 0) + (df or 0), 3)
     return o, sb, df, a
-REP, POSRK = {}, {}
+REP = {}
 for W in WEIGHTS:
     ALL = [(r, vals(r, W)) for r in HD]; R = {}
     for p in ['C', '1B', '2B', '3B', 'SS', 'OF']:
         v = sorted((t[3] for r, t in ALL if r[IX['Pos']] == p), reverse=True); n = 61 if p == 'OF' else 21
         R[p] = v[min(n, len(v)) - 1]
     R['DH'] = R['1B']; REP[W] = R
-    for p in R:
-        for i, (r, t) in enumerate(sorted([x for x in ALL if x[0][IX['Pos']] == p], key=lambda x: -x[1][3])):
-            POSRK[(W, id(r))] = i + 1
 
 # --- projections page (Steamer600 vs BDL) ----------------------------------
 ph = open(f'{SITE}/projections_h.html').read(); PC, PD = rx('C', ph), rx('D', ph)
@@ -114,7 +122,7 @@ for pin in hit_pins:
                      oth=r[IX['Other Pos']] or '')
             for W in WEIGHTS:
                 o, sb, df, a = vals(r, W)
-                d[W] = dict(mo=o, df=df, sb=sb, a=a, v=round(a - REP[W][r[IX['Pos']]], 3), rk=POSRK[(W, id(r))])
+                d[W] = dict(mo=o, df=df, sb=sb, a=a, v=round(a - REP[W][r[IX['Pos']]], 3), **platoon(pin, o, a, W))
             HROWS.append(d)
     else:
         q = PROS.get(pin)
@@ -150,18 +158,21 @@ HCOLS = [('Pos', 'txt', 'Scoresheet position for this line (one line per positio
          ('Player', 'txt', ''), ('Team', 'txt', 'MLB team (Steamer)'), ('Age', 'int', '2027 season age'),
          ('L/R', 'txt', 'Bats'), ('Status', 'txt', 'Protected, Poached (pick and source team), or Kept (unprotected and not taken)'),
          ('OBP', 'f3', 'Blend: average of Steamer600 and BDL'), ('SLG', 'f3', 'Blend: average of Steamer600 and BDL'),
-         ('mOPS', 'f3', 'OBP weight × OBP + SLG (blend)'),
+         ('OR', 'f3', 'Offensive rating: OBP weight × OBP + SLG (blend)'),
+         ('ORvR', 'f3', 'OR vs right-handed pitchers: OR + (OBP weight × OBP adj + SLG adj) from the projected 2027 Scoresheet platoon adjustments'),
+         ('ORvL', 'f3', 'OR vs left-handed pitchers: same, using the vs-LHP adjustments'),
          ('Rng', 'f2', 'Projected 2027 Scoresheet range at this position (OF 2.16+ highlighted: above the ~2.15 average CF)'),
          ('Err adj', 'sz3', 'Error adjustment in range units (+ = fewer errors than average)'),
          ('Def adj', 'sz3', 'Defense adjustment on the selected scale: range + errors vs position average (catchers: SB/CS + errors)'),
          ('SB adj', 'sz3', 'Stolen-base adjustment on the selected scale'),
-         ('aOPS', 'f3', 'mOPS + Def adj + SB adj'),
-         ('VORP 20', 'sz3', 'aOPS minus the aOPS of the 21st-ranked line at the position (61st OF; DH uses 1B), all MLB'),
-         ('Pos Rk', 'int', 'Rank by aOPS among all MLB lines at this position')]
-HKEYS = ['pos', 'nm', 'tm', 'age', 'h', 'st', 'ob', 'sl', 'mo', 'rng', 'err', 'df', 'sb', 'a', 'v', 'rk']
+         ('TR', 'f3', 'Total rating: OR + Def adj + SB adj'),
+         ('TRvR', 'f3', 'TR vs right-handed pitchers (ORvR + Def adj + SB adj)'),
+         ('TRvL', 'f3', 'TR vs left-handed pitchers (ORvL + Def adj + SB adj)'),
+         ('VORP 20', 'sz3', 'TR minus the TR of the 21st-ranked line at the position (61st OF; DH uses 1B), all MLB')]
+HKEYS = ['pos', 'nm', 'tm', 'age', 'h', 'st', 'ob', 'sl', 'mo', 'orr', 'orl', 'rng', 'err', 'df', 'sb', 'a', 'trr', 'trl', 'v']
 OCOLS = [('Pos', 'txt', 'Scoresheet position'), ('Player', 'txt', ''), ('Team', 'txt', 'MLB organization'), ('Age', 'int', '2027 season age'),
          ('L/R', 'txt', 'Bats'), ('Status', 'txt', ''),
-         ('S600 OBP', 'f3', 'Steamer600 OBP'), ('S600 SLG', 'f3', 'Steamer600 SLG'), ('mOPS', 'f3', 'Steamer600 OBP weight × OBP + SLG'),
+         ('S600 OBP', 'f3', 'Steamer600 OBP'), ('S600 SLG', 'f3', 'Steamer600 SLG'), ('OR', 'f3', 'Steamer600 OBP weight × OBP + SLG'),
          ('Comb', 'f1', 'Combined prospect rank from the FT Prospects page (blank = not on it)'),
          ('BA', 'int', 'Baseball America top 100 rank'), ('FG', 'int', 'FanGraphs rank'), ('Level', 'txt', ''), ('ETA', 'int', '')]
 OKEYS = ['pos', 'nm', 'tm', 'age', 'h', 'st', 'so', 'ss', 'mo', 'comb', 'ba', 'fg', 'lvl', 'eta']
@@ -186,7 +197,7 @@ def pack(rows, keys, W=None):
         if W: x['mo'] = x['mo']
         out.append([x.get(k) for k in keys] + [scls(r['pin']), 1 if (r.get('best') or {}).get(W) else 0])
     return out
-def pack_h(W):   # rows in position order, by aOPS at this weight
+def pack_h(W):   # rows in position order, by TR at this weight
     rows = sorted(HROWS, key=lambda r: (POSORD.get(r['pos'], 9), -r[W]['a']))
     return pack(rows, HKEYS, W)
 for W in WEIGHTS:
@@ -216,7 +227,7 @@ nav = ('<nav><span class="lvl">SCORESHEET</span><a href="scoresheet.html">2027 R
 body = f'''<body><main>
 {nav}
 <h1>FT Team 18 Roster (2027)</h1>
-<p class="sub">BL Final Table Team 18 after the poach draft: {len(ROSTER)} players ({nh} hitters, {len(PROWS)} pitchers). Hitter values are on the mOPS scale (OBP weight 1.4 by default; switch to 1.0 for plain OPS); <b>aOPS</b> = mOPS + defense + stolen-base adjustments.</p>
+<p class="sub">BL Final Table Team 18 after the poach draft: {len(ROSTER)} players ({nh} hitters, {len(PROWS)} pitchers). Hitter values are on the OR scale (OBP weight 1.4 by default; switch to 1.0 for plain OPS). <b>OR</b> = offensive rating; <b>TR</b> = total rating = OR + defense + stolen-base adjustments; <b>vR</b> and <b>vL</b> columns add the projected 2027 Scoresheet platoon adjustments against right- and left-handed pitchers.</p>
 <div class="box"><b>Poach draft.</b> Added: {plist(ADDED, 'from')}. Lost: {plist(LOST, 'to')}.<br>
 <span style="background:#a9dbb0;padding:0 4px">Darker green</span> = protected; <span style="background:#d6f0d6;padding:0 4px">light green</span> = poached; white = kept (unprotected, not taken).</div>
 <div class="controls"><label class="chk"><input type="checkbox" id="bestonly"> Best line per player only</label><span class="seg" role="radiogroup" aria-label="OBP weight">OBP weight <label><input type="radio" name="w" value="1"> 1.0</label><label><input type="radio" name="w" value="1.4" checked> 1.4</label></span></div>
@@ -227,7 +238,7 @@ body = f'''<body><main>
 <div class="wrap dense"><table class="rt" id="o"><thead><tr></tr></thead><tbody></tbody></table></div>
 <h2>Pitchers</h2>
 <div class="wrap dense"><table class="rt" id="p"><thead><tr></tr></thead><tbody></tbody></table></div>
-<div class="explain"><b>Hitters</b> are listed by position (C, 1B, 2B, 3B, SS, OF, DH), one line per position where the player had 20+ games in 2026 (gray text marks a player&rsquo;s weaker lines), sorted by aOPS within each position. OBP and SLG are the 50/50 blend of Steamer600 and BDL used on <a href="scoresheet.html">2027 Rankings</a>; ranges, errors, and catcher SB/CS values are projected as described there and on the <a href="scoresheet_defense.html">Defense</a> tab. At OBP weight 1.4 (mOPS = 1.4 &times; OBP + SLG) the range and error adjustments are multiplied by 1.189 and stolen-base and catcher SB/CS values by 1.134, as on the rankings page; at 1.0 every value matches the rankings page&rsquo;s OPS scale. <b>VORP 20</b> compares aOPS with the 21st-best line at the position across MLB (61st for OF; DH uses 1B). Replacement levels: <span id="replv"></span>.<br>
+<div class="explain"><b>Hitters</b> are listed by position (C, 1B, 2B, 3B, SS, OF, DH), one line per position where the player had 20+ games in 2026 (gray text marks a player&rsquo;s weaker lines), sorted by TR within each position. OBP and SLG are the 50/50 blend of Steamer600 and BDL used on <a href="scoresheet.html">2027 Rankings</a>; ranges, errors, and catcher SB/CS values are projected as described there and on the <a href="scoresheet_defense.html">Defense</a> tab. At OBP weight 1.4 (OR = 1.4 &times; OBP + SLG) the range and error adjustments are multiplied by 1.189 and stolen-base and catcher SB/CS values by 1.134, as on the rankings page; at 1.0 every value matches the rankings page&rsquo;s OPS scale. <b>ORvR, ORvL, TRvR, TRvL</b> add the platoon adjustments Scoresheet will apply to each hitter in 2027, projected with its published method (two seasons of splits vs RHP and LHP, plus 1,500 plate appearances of league average; Baseball Savant data, 2025&ndash;26; see tools/platoon). Each adjustment is (OBP weight &times; OBP adj + SLG adj) in points; batting-average adjustments are not used. Blank = no projection. <b>VORP 20</b> compares TR with the 21st-best line at the position across MLB (61st for OF; DH uses 1B). Replacement levels: <span id="replv"></span>.<br>
 <b>Pitchers</b>: starters first, by Avg RA9-WAR (Steamer and Steamer600), then relievers by Steamer600 RA9-WAR. ERA* is the BDL 2027 ERA from BDL P Projections.</div>
 <footer>Click a header to sort. Sources: BL Final Table draft sheet (rosters and poach picks), Scoresheet player list, Steamer and Steamer600 2027 projections (FanGraphs), BDL projections, bdlight.net range and error projections. Updated {DAY}, 2026.<p class="credit">Built with help from Claude (Anthropic).</p></footer>
 '''
@@ -237,15 +248,15 @@ const T={h:[__HC__,HW[W]],o:[__OC__,__OD__],p:[__PC__,__PD__]};
 const fmt=(v,f)=>v==null||v===''?'':f==='int'?String(Math.round(v)):f==='f1'?v.toFixed(1):f==='f2'?v.toFixed(2):f==='f3'?v.toFixed(3).replace(/^0/,''):f==='sz3'?(v>0?'+':v<0?'\\u2212':'')+Math.abs(v).toFixed(3).replace(/^0/,''):String(v);
 const S={h:{k:null,d:1},o:{k:null,d:1},p:{k:null,d:1}};const bo=document.getElementById('bestonly');
 function draw(id){T.h[1]=HW[W];const [C,D0]=T[id];let D=D0;
- if(id==='o'){const mi=C.findIndex(c=>c.n==='mOPS');D=D0.map(r=>{const x=r.slice();x[mi]=r[mi-2]==null?null:Math.round((+W*r[mi-2]+r[mi-1])*1000)/1000;return x})}const t=document.getElementById(id);const n=C.length;const ri=C.findIndex(c=>c.n==='Rng'),pi=0;
+ if(id==='o'){const mi=C.findIndex(c=>c.n==='OR');D=D0.map(r=>{const x=r.slice();x[mi]=r[mi-2]==null?null:Math.round((+W*r[mi-2]+r[mi-1])*1000)/1000;return x})}const t=document.getElementById(id);const n=C.length;const ri=C.findIndex(c=>c.n==='Rng'),pi=0;
  let rows=D.slice();if(id==='h'&&bo.checked)rows=rows.filter(r=>r[n+1]);
  const s=S[id];if(s.k!=null)rows.sort((a,b)=>{const x=a[s.k],y=b[s.k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==='string'?x.localeCompare(y):x-y)*s.d});
- const lab=c=>c.n==='mOPS'&&W==='1'?'OPS':c.n;
+ const lab=c=>c.n;
  t.querySelector('thead tr').innerHTML=C.map((c,i)=>`<th data-k="${i}" class="${c.f==='txt'?'l':''}" title="${c.t}"${s.k===i?` aria-sort="${s.d>0?'ascending':'descending'}"`:''}>${lab(c)}</th>`).join('');
  let prev=null;t.querySelector('tbody').innerHTML=rows.map(r=>{const sep=id!=='o'&&s.k==null&&prev!=null&&r[0]!==prev;prev=r[0];
   const cl=[r[n],id==='h'&&!r[n+1]?'alt':'',sep?'sep':''].join(' ');
   return `<tr class="${cl}">`+C.map((c,i)=>{const v=r[i];const k=[c.f==='txt'?'l':'',c.f==='sz3'&&v!=null?(v>=0?'pos':'neg'):'',(id==='h'&&i===ri&&r[0]==='OF'&&v!=null&&v>=2.155)?'cf':''].join(' ');return `<td class="${k}">${fmt(v,c.f)}</td>`}).join('')+'</tr>'}).join('');
- const asc=c=>c.f==='txt'||['Age','Pos Rk','FIP','WHIP','BB%','Comb','BA','FG','ETA'].includes(c.n)||c.n.includes('ERA');
+ const asc=c=>c.f==='txt'||['Age','FIP','WHIP','BB%','Comb','BA','FG','ETA'].includes(c.n)||c.n.includes('ERA');
  t.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=+th.dataset.k;if(s.k===k)s.d=-s.d;else{s.k=k;s.d=asc(C[k])?1:-1}draw(id)});}
 const rl=()=>{document.getElementById('replv').innerHTML=['C','1B','2B','3B','SS','OF'].map(p=>`<b>${p}</b> ${REPL[W][p].toFixed(3).replace(/^0/,'')}`).join(' &middot; ')+` (OBP weight ${W==='1'?'1.0':'1.4'})`};
 document.querySelectorAll('input[name=w]').forEach(x=>x.addEventListener('change',()=>{W=x.value;['h','o'].forEach(draw);rl()}));
