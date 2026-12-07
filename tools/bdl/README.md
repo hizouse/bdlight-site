@@ -38,3 +38,5 @@ Builds `projections_p.html` from `tools/bdl/pitching/bdl_pitcher_era_2027.csv` a
 `pitching/project2027.py` (Baseball projections Project, pitching_era_study: Steamer ERA + Stuff+/Location+ + shrink toward average +
 projected team DRS from FanGraphs Depth Charts). To refresh after roster moves: rerun project2027.py with fresh FanGraphs pulls, copy the
 two CSVs here, rerun build_pitching_page.py.
+The R/L column comes from `pitching/throws.csv` (FanGraphs player pages; S = switch-pitcher). After copying in a new pitcher CSV, run
+`python tools/bdl/pitching/update_throws.py` first so new pitchers get a hand.

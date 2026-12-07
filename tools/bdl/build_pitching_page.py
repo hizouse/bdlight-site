@@ -9,15 +9,17 @@ num = lambda v, f=float: None if v in ('', None) else f(v)
 
 P = list(csv.DictReader(open(f'{PD}/bdl_pitcher_era_2027.csv', encoding='utf-8')))
 T = list(csv.DictReader(open(f'{PD}/team_defense_2027.csv', encoding='utf-8')))
+HAND = {r['playerid']: r['Throws'] for r in csv.DictReader(open(f'{PD}/throws.csv', encoding='utf-8'))}   # from update_throws.py
 rows = []
 for r in P:
     ip, gs = int(r['dc_IP']), int(r['steamer_GS'])
     st, bd = float(r['steamer_ERA']), float(r['BDL_ERA'])
-    rows.append([0, r['Name'], r['Team'] or '', 'SP' if gs >= 5 else 'RP', ip, gs, num(r['steamer_FIP']), st, bd, round(bd - st, 2),
+    rows.append([0, r['Name'], r['Team'] or '', HAND.get(r['playerid'], ''), 'SP' if gs >= 5 else 'RP', ip, gs, num(r['steamer_FIP']), st, bd, round(bd - st, 2),
                  num(r['adj_stuff']), num(r['adj_shrink']), num(r['adj_defense']), num(r['Stuff+_reg']), num(r['Location+_reg']), int(r['prior_pitches'])])
 col = lambda n, f, t, d='desc', g=False: {"n": n, "f": f, "t": t, "d": d, "g": g}
 C = [col('Rk', 'int', 'Rank among the pitchers shown by the column you sorted (by BDL ERA when sorting by Rk or a text column)', 'asc'),
      col('Player', 'txt', 'Pitcher', 'asc'), col('Team', 'txt', 'FanGraphs Depth Charts team (blank = free agent)', 'asc'),
+     col('R/L', 'txt', 'Throws: R = right, L = left, S = switch-pitcher (FanGraphs)', 'asc'),
      col('Role', 'txt', 'SP = 5+ projected starts (Steamer), else RP', 'asc'),
      col('IP', 'int', '2027 innings, FanGraphs Depth Charts', g=True), col('GS', 'int', '2027 starts, Steamer'),
      col('Stmr FIP', 'f2', 'Steamer 2027 FIP', 'asc', True), col('Stmr ERA', 'f2', 'Steamer 2027 ERA', 'asc'),
@@ -66,7 +68,7 @@ const D={json.dumps(rows, ensure_ascii=False, separators=(',', ':'))};
 const TD={json.dumps(TD, ensure_ascii=False, separators=(',', ':'))};
 const fmt=(v,f)=>v==null?'':f==='int'?String(v):f==='f1'?v.toFixed(1):f==='f2'?v.toFixed(2):(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2);
 const tb=document.querySelector('#t tbody'),q=document.getElementById('q'),tm=document.getElementById('tm'),ro=document.getElementById('ro'),mi=document.getElementById('mi'),cnt=document.getElementById('count');
-const NI=1,TI=2,RI=3,II=4,BI=C.findIndex(c=>c.n==='BDL ERA');let key=BI,dir=1;
+const NI=1,TI=2,RI=4,II=5,BI=C.findIndex(c=>c.n==='BDL ERA');let key=BI,dir=1;
 document.querySelector('#t thead tr').innerHTML=C.map((c,i)=>`<th data-k="${{i}}" class="${{c.f==='txt'?'l':''}} ${{c.g?'grp':''}}" title="${{c.t}}">${{c.n}}</th>`).join('');
 const cmp=(k,d)=>(a,b)=>{{const x=a[k],y=b[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==='string'?x.localeCompare(y):x-y)*d}};
 const fold=x=>String(x).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
