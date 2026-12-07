@@ -70,4 +70,11 @@ if __name__=='__main__':
         out['in_2026_file']=out.index.isin(f.index)
         out=out.sort_values('PA_2025_26',ascending=False)
         out.to_csv('out/ss_platoon_projection_2027.csv'); print(len(out),out.in_2026_file.sum()); print(out.head(10))
+        # rating of a hitter with no MLB data = his batting side's league-average adjustment (what Scoresheet's formula gives at 0 PA)
+        Z=pd.DataFrame(0.0,index=['L','R','B'],columns=P.columns)   # zero-PA rows: only the 1,500 pseudo-PA of league average
+        L={}
+        for h in 'LRB':
+            Pq=pd.concat([P.loc[lg],Z.loc[[h]]]); sq=pd.concat([side.loc[lg],pd.Series([h],index=[h])])
+            L[h]=compute(Pq,sq,lg).loc[h][TG].round().astype(int)
+        pd.DataFrame(L).T.rename_axis('bats').to_csv('out/ss_platoon_league_avg_2027.csv'); print(pd.DataFrame(L).T)
         print(out[out.in_2026_file].groupby('bats')[TG].mean().round(1))
