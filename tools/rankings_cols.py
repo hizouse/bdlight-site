@@ -77,8 +77,8 @@ def mlbam(row):
 # ---- 3. platoon adjustments (points) ------------------------------------------------------------------------------
 PL = {int(r['MLBAM']): {k: int(r[k]) for k in ('OBvR', 'SLvR', 'OBvL', 'SLvL')}
       for r in csv.DictReader(open(f'{SITE}/tools/platoon/ss_platoon_projection_2027.csv'))}
-LG = {r['bats']: {k: int(r[k]) for k in ('OBvR', 'SLvR', 'OBvL', 'SLvL')}      # hitter with no MLB data: his side's league average
-      for r in csv.DictReader(open(f'{SITE}/tools/platoon/ss_platoon_league_avg_2027.csv'))}
+LG = {r['bats']: {k: int(r[k]) for k in ('OBvR', 'SLvR', 'OBvL', 'SLvL')}      # no MLB data in 2025-26: Scoresheet's rookie rating for his batting side
+      for r in csv.DictReader(open(f'{SITE}/tools/platoon/ss_platoon_rookie_ratings.csv'))}
 
 # ---- 4. RosterResource roles ---------------------------------------------------------------------------------------
 if CACHE: os.makedirs(CACHE, exist_ok=True)
@@ -174,7 +174,7 @@ if 'id="cdef"' not in page:
         "<b>L/R, ORvR, and ORvL.</b> L/R is the hitter&rsquo;s batting side (S = switch). ORvR and ORvL are OR against right- and left-handed pitchers: OR plus the platoon adjustments "
         "Scoresheet will apply in 2027, (OBP weight &times; OBP adjustment + SLG adjustment) in points. They are projected with Scoresheet&rsquo;s published method (two seasons of splits "
         "against RHP and LHP plus 1,500 plate appearances of league average; Baseball Savant, 2025&ndash;26; see tools/platoon) and will be replaced by the real ratings when Scoresheet posts them. "
-        "Hitters with no MLB plate appearances in 2025&ndash;26 get their batting side&rsquo;s league-average adjustment.<br>"
+        "Hitters with no MLB plate appearances in 2025&ndash;26 get Scoresheet&rsquo;s rookie rating for their batting side.<br>"
         "<b>Shading</b> follows <a href=\"https://www.fangraphs.com/roster-resource/depth-charts\" target=\"_blank\" rel=\"noopener\">FanGraphs RosterResource</a> depth charts (as of " + RR_ASOF + "; see <a href=\"scoresheet_depth.html\">Depth Charts</a>) and covers all of a hitter&rsquo;s lines: "
         "green = in the projected lineup with no platoon tag (full-time starter); blue = lineup spot tagged vsR, the strong side of a platoon (starts against right-handers, the larger share of games); "
         "yellow = bench player tagged vsL, the short side (starts against left-handers). Unshaded hitters are bench players or not on a 2027 depth chart.<br>"
@@ -193,6 +193,7 @@ if 'r[tvr]' not in page:   # TRvR / TRvL (added after the first version of this 
     sub("Hitters with no MLB plate appearances in 2025&ndash;26 get", "TRvR and TRvL add the same adjustments to TR. Hitters with no MLB plate appearances in 2025&ndash;26 get")
 else:   # refresh the as-of date in the shading note
     page = re.sub(r'(depth charts \(as of )[A-Za-z0-9 ,-]+?(; see)', rf'\g<1>{RR_ASOF}\2', page, count=1)
+page = page.replace('get their batting side&rsquo;s league-average adjustment.', 'get Scoresheet&rsquo;s rookie rating for their batting side.')
 open(f'{SITE}/scoresheet.html', 'w', encoding='utf-8').write(page)
 print(f'rows {len(D)}; platoon from projection {n_pl}, league average {n_lg}; RR as of {RR_ASOF}')
 print('lines by role', dict(lines), '| hitters by role', dict(cnt))
