@@ -40,3 +40,18 @@ projected team DRS from FanGraphs Depth Charts). To refresh after roster moves: 
 two CSVs here, rerun build_pitching_page.py.
 The R/L column comes from `pitching/throws.csv` (FanGraphs player pages; S = switch-pitcher). After copying in a new pitcher CSV, run
 `python tools/bdl/pitching/update_throws.py` first so new pitchers get a hand.
+
+### Steamer-fielding correction (Dec 7, 2026)
+Steamer already builds its own team-fielding projections into its pitchers' ERAs, so BDL's defense term now has two parts:
+−0.753 ERA per run/9 of projected DRS (Depth Charts fielders) and +0.830 per run/9 of Steamer's own team fielding (backs out what Steamer credits).
+Defense terms fit on 2017-26, Stuff+/Location+/shrink (−0.0287, +0.0041, −0.252) on 2021-26 residuals; backtest 2021-26 RMSE 1.0548 vs 1.0550 before
+(walk-forward 1.0508 vs 1.0511); defense alone 2017-26: better than DRS-only in 88% / 98% of resamples. Details: Baseball projections Project, pitching_era_study.
+Refresh order after `project2027.py`:
+1. `pitching/pull_steamer_fld.py` (FanGraphs player pages; the projections API no longer exposes Steamer `Fielding`) -> fld_2027.json,
+   then build `pitching/steamer_fld_2027.csv` (team runs/9 = 72 × Σ Fielding / Σ est. fielding innings, Steamer PA × 2.13 × fielding share;
+   `team_proj_steamer` in the Project's pitching_era_study/scripts/features.py)
+2. `pitching/apply_steamer_fld.py` -> recomputes adj_stuff / adj_shrink / adj_defense / BDL_ERA in place (keeps teams and Steamer ERAs),
+   adds sFld, steamer_fld_1450ip, era_adj to team_defense_2027.csv
+3. `pitching/update_throws.py`, then `build_pitching_page.py . "<date>"`
+4. `pitching/patch_ft_era.py .` -> writes the new BDL ERA into the ERA* column of scoresheet_ft_pitchers.html and scoresheet_ft.html
+   (verified against the previous csv in git HEAD; pitchers with no BDL line keep Steamer's ERA). Run it before committing the new csv.
