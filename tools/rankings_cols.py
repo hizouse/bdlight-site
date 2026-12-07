@@ -7,7 +7,7 @@ Usage: python3 tools/rankings_cols.py SITE_DIR PROJ_DIR ["Dec 7"] [--cache DIR]
   --cache   folder for downloaded RosterResource pages (default: fetch fresh, not kept)
 
 Safe to re-run (weekly with the depth charts, or when the real 2027 platoon ratings replace the projection):
-  - first run: adds the columns L/R, ORvR, ORvL (shown) and OBvR, SLvR, OBvL, SLvL, RR (hidden data), the OR/TR header labels
+  - first run: adds the columns L/R, ORvR, ORvL, TRvR, TRvL (shown) and OBvR, SLvR, OBvL, SLvL, RR (hidden data), the OR/TR header labels
     (internal column names stay 'OPS' and 'Adj OPS' so refresh_projections.py, blend_site.py, etc. keep working), the controls,
     the shading CSS, the Catcher defense option, and the explanatory text;
   - every run: refreshes L/R, the platoon adjustments (points, tools/platoon/*.csv), and each hitter's RR role.
@@ -42,6 +42,8 @@ def insert(after, new):
 insert('Age', [col('L/R', 'txt', 'Bats: L, R, or S (switch)', 'asc')])
 insert('OPS', [col('ORvR', 'f3', 'OR against right-handed pitchers: OR + (OBP weight × OBP adj + SLG adj) from the projected 2027 Scoresheet platoon adjustments'),
                col('ORvL', 'f3', 'OR against left-handed pitchers: same, using the vs-LHP adjustments')])
+insert('Adj OPS', [col('TRvR', 'f3', 'TR against right-handed pitchers: TR + (OBP weight × OBP adj + SLG adj) from the projected 2027 Scoresheet platoon adjustments'),
+                   col('TRvL', 'f3', 'TR against left-handed pitchers: same, using the vs-LHP adjustments')])
 hidden = [('OBvR', 'int'), ('SLvR', 'int'), ('OBvL', 'int'), ('SLvL', 'int'), ('RR', 'txt')]
 for n, f in hidden:
     if n not in [c['n'] for c in C]:
@@ -112,6 +114,8 @@ for r in D:
     seen[m or r[IX['Player']]] = r[IX['RR']]
     o = r[IX['OPS']]    # stored base is at OBP weight 1.0 (the page recomputes both on load)
     r[IX['ORvR']] = round(o + (p['OBvR'] + p['SLvR']) / 1000, 3); r[IX['ORvL']] = round(o + (p['OBvL'] + p['SLvL']) / 1000, 3)
+    t = r[IX['Adj OPS']]
+    r[IX['TRvR']] = round(t + (p['OBvR'] + p['SLvR']) / 1000, 3); r[IX['TRvL']] = round(t + (p['OBvL'] + p['SLvL']) / 1000, 3)
 for v in seen.values(): cnt[v] += 1
 page = page[:mc.start(1)] + json.dumps(C, ensure_ascii=False, separators=(',', ':')) + page[mc.end(1):]
 md = re.search(r'const D=(\[.*?\]);\n', page, re.S)
@@ -177,6 +181,16 @@ if 'id="cdef"' not in page:
         "<b>Catcher defense.</b> Unchecking it removes the catcher defense adjustment (SB/CS value and errors) from catchers&rsquo; TR and VORP and hides the C SB, C CS, and C def columns; catchers keep their own stolen-base value.<br>"
         "<b>OBP weight.</b>")
     sub("range method updated Dec 5, 2026.", "range method updated Dec 5, 2026; L/R, platoon, and depth-chart shading added " + (DAY or 'Dec 7') + ", 2026.")
+if 'r[tvr]' not in page:   # TRvR / TRvL (added after the first version of this script)
+    sub("const k=KW[W],ovr=IX['ORvR'],", "const k=KW[W],tvr=IX['TRvR'],tvl=IX['TRvL'],ovr=IX['ORvR'],")
+    sub("  r[a]=Math.round((r[o]+(r[sb]||0)+(r[df]||0))*1000)/1000;});",
+        "  r[a]=Math.round((r[o]+(r[sb]||0)+(r[df]||0))*1000)/1000;\n"
+        "  r[tvr]=Math.round((r[a]+(W*b[obr]+b[slr])/1000)*1000)/1000;r[tvl]=Math.round((r[a]+(W*b[obl]+b[sll])/1000)*1000)/1000;});")
+    sub("OR (offensive rating) is built from them, and TR (total rating) adds defense and stolen bases.",
+        "OR (offensive rating) is OPS when the OBP weight is set to 1.0 (1.4 &times; OBP + SLG at 1.4), and TR (total rating) is OR plus defense and stolen bases. "
+        "The vR and vL versions add Scoresheet&rsquo;s projected platoon adjustments.")
+    sub("<b>L/R, ORvR, and ORvL.</b>", "<b>L/R, ORvR, ORvL, TRvR, and TRvL.</b>")
+    sub("Hitters with no MLB plate appearances in 2025&ndash;26 get", "TRvR and TRvL add the same adjustments to TR. Hitters with no MLB plate appearances in 2025&ndash;26 get")
 else:   # refresh the as-of date in the shading note
     page = re.sub(r'(depth charts \(as of )[A-Za-z0-9 ,-]+?(; see)', rf'\g<1>{RR_ASOF}\2', page, count=1)
 open(f'{SITE}/scoresheet.html', 'w', encoding='utf-8').write(page)
