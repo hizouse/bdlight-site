@@ -70,7 +70,7 @@ for r in csv.DictReader(open(f'{PROJ}/BL_Players_2026.tsv', encoding='utf-8'), d
 bdl = collections.defaultdict(set)
 for r in csv.DictReader(open(f'{SITE}/tools/bdl/bdl_site_values.csv', encoding='utf-8')): bdl[norm(r['Player'])].add(int(float(r['mlbam'])))
 def mlbam(row):
-    nm = row[IX['Player']].split(' ', 1)[1]; _, pin = FT[(row[IX['Player']], row[IX['Team']])]
+    nm = row[IX['Player']].split(' ', 1)[1]; _, pin = FT.get((row[IX['Player']], row[IX['Team']]), (None, None))   # rows added Dec 7 are not on the FT page
     if pin and pin in pin2m: return pin2m[pin]
     c = bdl.get(norm(nm), set()); return next(iter(c)) if len(c) == 1 else None
 
@@ -104,7 +104,7 @@ def role(row, m):
 n_pl = n_lg = 0; cnt = collections.Counter(); lines = collections.Counter()
 seen = {}
 for r in D:
-    lr, _ = FT[(r[IX['Player']], r[IX['Team']])]; m = mlbam(r)
+    lr = FT.get((r[IX['Player']], r[IX['Team']]), (r[IX['L/R']], None))[0]; m = mlbam(r)
     r[IX['L/R']] = lr
     p = PL.get(m)
     if p: n_pl += 1

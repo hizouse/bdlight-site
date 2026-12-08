@@ -1,6 +1,6 @@
 """Build scoresheet_defense.html (range, error, and catcher SB/CS projections) from the Rankings page data.
 It has its own Defense tab in the Scoresheet nav (the hitting projections moved to projections_h.html under MLB)."""
-import sys, re, json, numpy as np; sys.path.insert(0, '/home/claude/proj/site')
+import sys, re, json, numpy as np; sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from boardlib import cd
 SITE = sys.argv[1]; rk = open(f'{SITE}/scoresheet.html').read(); C, D, ix = cd(rk)
 g = lambda r, n: r[ix[n]]
@@ -48,7 +48,7 @@ html = f'''<!doctype html>
 <h2 id="catchers">Catchers: SB/CS allowed</h2>
 <div class="controls"><input type="search" id="qk" placeholder="Search catcher…"><span id="countk"></span></div>
 <div class="wrap dense"><table class="t" id="tk"><thead><tr></tr></thead><tbody></tbody></table></div>
-<footer>Click a header to sort; click again to reverse. Sources: FanGraphs fielding and catcher data 2024&ndash;26, Scoresheet player files and 2022&ndash;26 league results; range, error, and catcher models fitted to Scoresheet&rsquo;s published 2026 ratings. Same projections as the Rankings tab. Built Nov 16, 2026.<p class="credit">Built with help from Claude (Anthropic).</p></footer>
+<footer>Click a header to sort; click again to reverse. Sources: FanGraphs fielding and catcher data 2024&ndash;26, Scoresheet player files and 2022&ndash;26 league results; range, error, and catcher models fitted to Scoresheet&rsquo;s published 2026 ratings. Same projections as the Rankings tab. Built Nov 16, 2026; expanded with the Rankings Dec 7, 2026.<p class="credit">Built with help from Claude (Anthropic).</p></footer>
 <script>
 const CF={json.dumps(CF, ensure_ascii=False)};
 const DF={json.dumps(F, ensure_ascii=False, separators=(',', ':'))};
