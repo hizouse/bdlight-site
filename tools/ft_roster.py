@@ -21,6 +21,7 @@ PROT = {1001, 1399, 530, 1602, 622}
 # Trades after the poach draft: pin -> date in; TRADED_OUT: pins sent away.
 TRADED_IN = {491: 'Dec 8', 1647: 'Dec 8'}   # Andres Gimenez, Jacob Young
 TRADED_OUT = set()
+TRADE_COST = {491: 'R30 pick', 1647: 'R34 pick'}   # what Team 18 gave up
 
 def rx(name, s):
     return json.loads(re.search(rf'const {name}=(\[.*?\]);', s, re.S).group(1))
@@ -235,7 +236,7 @@ body = f'''<body><main>
 {nav}
 <h1>FT Team 18 Roster (2027)</h1>
 <p class="sub">BL Final Table Team 18 after the poach draft: {len(ROSTER)} players ({nh} hitters, {len(PROWS)} pitchers). Hitter values are on the OR scale (OBP weight 1.4 by default; switch to 1.0 for plain OPS). <b>OR</b> = offensive rating; <b>TR</b> = total rating = OR + defense + stolen-base adjustments; <b>vR</b> and <b>vL</b> columns add the projected 2027 Scoresheet platoon adjustments against right- and left-handed pitchers.</p>
-<div class="box"><b>Poach draft.</b> Added: {plist(ADDED, 'from')}. Lost: {plist(LOST, 'to')}.{(' <b>Trades.</b> Acquired: ' + ', '.join(f"{html.escape(ssname(p))} ({d})" for p, d in TRADED_IN.items()) + '.' + (' Traded away: ' + ', '.join(html.escape(ssname(p)) for p in sorted(TRADED_OUT)) + '.' if TRADED_OUT else '')) if TRADED_IN or TRADED_OUT else ''}<br>
+<div class="box"><b>Poach draft.</b> Added: {plist(ADDED, 'from')}. Lost: {plist(LOST, 'to')}.{(' <b>Trades.</b> Acquired: ' + ', '.join(f"{html.escape(ssname(p))} ({d}, for {TRADE_COST[p]})" if p in TRADE_COST else f"{html.escape(ssname(p))} ({d})" for p, d in TRADED_IN.items()) + '.' + (' Traded away: ' + ', '.join(html.escape(ssname(p)) for p in sorted(TRADED_OUT)) + '.' if TRADED_OUT else '')) if TRADED_IN or TRADED_OUT else ''}<br>
 <span style="background:#a9dbb0;padding:0 4px">Darker green</span> = protected; <span style="background:#d6f0d6;padding:0 4px">light green</span> = poached; <span style="background:#cfe8fc;padding:0 4px">light blue</span> = acquired by trade; white = kept (unprotected, not taken).</div>
 <div class="controls"><label class="chk"><input type="checkbox" id="bestonly"> Best line per player only</label><span class="seg" role="radiogroup" aria-label="OBP weight">OBP weight <label><input type="radio" name="w" value="1"> 1.0</label><label><input type="radio" name="w" value="1.4" checked> 1.4</label></span></div>
 <h2>Hitters</h2>
