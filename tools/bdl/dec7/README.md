@@ -17,3 +17,9 @@ The original range model code was not in the repo when this was built; it is now
 - **Ages** come from the Chadwick register (age on June 30, 2027).
 
 The FT Hitters page and the FT poach board are unchanged; they still use the 651 lines from the poach draft.
+
+## Correction (Dec 7, evening): `add5.py`
+Under the real range model (`tools/bdl/ranges/combined_range.py`), the membership changed:
+- **Removed:** Jared Oliva and Kenedy Corona. Their projected ranges are below +.02. Corona was also removed from projections_h.html: he has no 2026 MLB PA and had been added only for the Rankings.
+- **Added:** Christian Koss (SS +.03; 3B line too), Oswald Peraza (2B +.02; 3B line too), Shay Whitcomb (3B +.02), Bryce Johnson (OF +.02), and Kahlil Watson (OF +.02). Their ranges come from `combined_range.py`, not the refit.
+- The page now has 773 lines: 109 hitters and 122 lines added in total. Rk, Pos Rk, and VORP were recomputed.
