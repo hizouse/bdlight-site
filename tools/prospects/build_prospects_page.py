@@ -7,7 +7,7 @@ css=re.search(r'<style>(.*?)</style>',(ROOT/'aaa.html').read_text(),re.S).group(
 C=[dict(n='Rank',f='int',t='Rank in the current sort (and among the hitters currently shown). Click to return to the 10+ WAR order.',d='asc'),dict(n='Player',f='txt',d='asc'),dict(n='Team',f='txt',t='MLB organization in 2026 (most PA first if he changed orgs)',d='asc'),
    dict(n='Pos',f='txt',t='2026 share of games by position (MLB Stats API). C, SS and CF get the biggest boosts.',d='asc'),
    dict(n='Level',f='txt',t='Levels whose stats are used (see Stats)',d='asc'),
-   dict(n='Stats',f='txt',t='2026 = 150+ PA at one level; 2026 combined = 150+ PA in 2026 but split so no level reached 150 (levels pooled); 2025 = fewer than 150 PA in 2026 (usually injury): starts from his 2025 season, lowered for the missed time and adjusted for his limited 2026 hitting; Level, PA and the z columns are from 2025',d='asc'),
+   dict(n='Stats',f='txt',t='2026 = 150+ PA at one level; 2026 combined = 150+ PA in 2026 but split so no level reached 150 (levels pooled); 2026 (100-149 PA) = 100-149 PA in 2026 and no 2025 season to start from (levels pooled); 2025 = fewer than 150 PA in 2026 (usually injury): starts from his 2025 season, lowered for the missed time and adjusted for his limited 2026 hitting; Level, PA and the z columns are from 2025',d='asc'),
    dict(n='Age',f='f1',t='Age on July 1, 2026',d='asc'),dict(n='Age vs lg',f='f1s',t='Years older (+) or younger (−) than the PA-weighted average age of his league in the season used',d='asc'),
    dict(n='PA',f='int',t='PA in the season used (A, A+, AA and AAA only)'),dict(n='MLB AB',f='int',t='Career MLB at-bats through 2026 (must be under 130 to be listed)'),
    dict(n='10+ WAR',f='pct',g=1,t='Probability of 10+ career MLB fWAR'),dict(n='3+ WAR season',f='pct',t='Probability of at least one 3+ fWAR season'),
@@ -18,7 +18,7 @@ C=[dict(n='Rank',f='int',t='Rank in the current sort (and among the hitters curr
    dict(n='Starts',f='pct',g=1,t='Share of his games he started, at the level(s) used (MLB Stats API games started ÷ FanGraphs games)'),dict(n='Prior pro seasons',f='int',t='Pro seasons with any PA before the season used (all levels, incl. rookie ball and DSL; 2020 not counted)')]
 for c in C: c.setdefault('g',0); c.setdefault('t',''); c.setdefault('d','')
 D=[[i+1,r['name'],r.team,r.pos26,r.levels,r.basis,round(r.age,1),round(r.agerel,1),int(r.PA),int(r.mlbab),round(r.y10*100,1),round(r.s3*100,1),round(r.y20*100,1),round(r.s5*100,1),round(r.b125*100,1),
-    round(r.wOBAa,2),round(r.Ka,2),round(r.ISOa,2),round(r.BBr,2),round(r.Spd,2),round(r.SwStr,2),round(r.gs*100,1),int(r.nseas)] for i,r in a.iterrows()]
+    round(r.wOBAa,2),round(r.Ka,2),round(r.ISOa,2),round(r.BBr,2),round(r.Spd,2),round(r.SwStr,2),round(r.gs*100,1),int(r.nseas),int(r.pa26)] for i,r in a.iterrows()]
 nav=('<nav><span class="lvl">MINORS</span><a href="aaa.html" class="">AAA Overview</a><a href="aaa_decisions.html" class="">AAA Decisions</a>'
      '<a href="aaa_contact.html" class="">AAA Contact</a><a href="aaa_power.html" class="">AAA Power</a><a href="minors_prospects.html" class="on">Prospect Ranks</a>'
      '<a class="jump" href="index.html">MLB &rarr;</a><a href="scoresheet.html">Scoresheet &rarr;</a></nav>')
@@ -30,13 +30,13 @@ method=('<div class="explain" style="margin-top:14px"><b>How it works:</b> the m
  '<b>Minor factors:</b> BB%; swinging-strike, pull, and ground-ball/line-drive/fly-ball rates; level; and prior MLB at-bats.<br>'
  '<b>Accuracy:</b> on players it wasn\'t trained on, the model\'s AUC (1 = perfect ranking, 0.5 = a coin flip) is .90 for 10+ WAR, .90 for a 3+ WAR season, .93 for 20+ WAR, and .94 for a 5+ WAR season. Ranking the 2015–2018 classes this way, its top picks did about as well as the hitters on MLB Pipeline\'s Top 100 the following winter. '
  'One caveat: a player who DHed because of an injury is treated like a DH.<br>'
- '<b>Who\'s covered:</b> hitters with 150+ PA in 2026 at Low-A or higher and fewer than 130 career MLB at-bats through 2026. '
+ '<b>Who\'s covered:</b> hitters with 100+ PA in 2026 at Low-A or higher and fewer than 130 career MLB at-bats through 2026. Hitters with fewer than 200 PA in 2026 are shown in italics and shaded: their numbers rest on less 2026 data, and the model was trained on seasons of 150+ PA at a level, so treat those under 150 as rougher estimates. '
  'A hitter who missed most of 2026 (usually because of injury) is included if he had 150+ PA at a level in 2025 (Stats = “2025”). His chances start from his 2025 season, are lowered to reflect how hitters who missed most of a season have historically fared, and are adjusted for how he hit in his limited 2026 PA, but never end up higher than his 2025 season alone would give. '
  'Arizona Fall League and other off-season stats are not used.</div>')
 ctrl=('<div class="controls"><input type="search" id="q" placeholder="Filter by player or team…" aria-label="Filter by player or team">'
  '<span class="lvls">Level <label><input type="checkbox" class="lvck" value="AAA" checked> AAA</label><label><input type="checkbox" class="lvck" value="AA" checked> AA</label><label><input type="checkbox" class="lvck" value="A+" checked> High-A</label><label><input type="checkbox" class="lvck" value="A" checked> Low-A</label></span>'
  '<label>Position <select id="ps"><option value="">All</option>'+''.join(f'<option value="{p}">{p}</option>' for p in ['C','1B','2B','3B','SS','LF/RF','CF','DH'])+'</select></label>'
- '<span id="count" style="color:var(--muted)"></span></div>')
+ '<span class="fewkey">Italic, shaded = under 200 PA in 2026</span><span id="count" style="color:var(--muted)"></span></div>')
 foot=('<footer>Hover over a column header for its definition. Click a header to sort; click again to reverse. A player shows if any of his 2026 levels is checked; the position filter matches any listed position. '
  'Data: FanGraphs minor- and major-league leaderboards; birthdates from the Chadwick Bureau register; games by position from the MLB Stats API; park factors built from MLB Stats API home/road splits. Pulled Nov 2026.'
  '<p class="credit">Built with help from Claude (Anthropic).</p></footer>')
@@ -48,14 +48,14 @@ const fold=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function render(){const s=fold(q.value.trim());
  const rows=D.filter(r=>(!s||fold(r[1]).includes(s)||fold(r[2]).includes(s))&&(()=>{const on=lvs.filter(x=>x.checked).map(x=>x.value);return r[4].split('/').some(l=>on.includes(l))})()&&(!ps.value||r[3].split(', ').some(x=>x.startsWith(ps.value+' '))))
   .sort((a,b)=>{const x=a[key],y=b[key];return (typeof x==='string'?x.localeCompare(y):x-y)*dir});
- tb.innerHTML=rows.map((r,j)=>'<tr>'+C.map((c,i)=>{const v=i===0?j+1:r[i];const cl=[c.f==='txt'?'l':'',c.g?'grp':'',c.f==='zc'?(v>=0?'pos':'neg'):'',c.f==='zr'?(v<=0?'pos':'neg'):''].join(' ');return `<td class="${cl}">${c.f==='txt'?v:fmt(v,c.f==='zr'?'zc':c.f)}</td>`}).join('')+'</tr>').join('');
+ tb.innerHTML=rows.map((r,j)=>(r[23]<200?'<tr class="few">':'<tr>')+C.map((c,i)=>{const v=i===0?j+1:r[i];const cl=[c.f==='txt'?'l':'',c.g?'grp':'',c.f==='zc'?(v>=0?'pos':'neg'):'',c.f==='zr'?(v<=0?'pos':'neg'):''].join(' ');return `<td class="${cl}">${c.f==='txt'?v:fmt(v,c.f==='zr'?'zc':c.f)}</td>`}).join('')+'</tr>').join('');
  cnt.textContent=rows.length+' hitters';
  document.querySelectorAll('th').forEach(th=>th.setAttribute('aria-sort',+th.dataset.k===key?(dir>0?'ascending':'descending'):'none'));}
 document.querySelectorAll('th').forEach(th=>th.addEventListener('click',()=>{const k=+th.dataset.k;if(k===key)dir=-dir;else{key=k;dir=(C[k].d==='asc')?1:-1}render()}));
 q.addEventListener('input',render);lvs.forEach(x=>x.addEventListener('change',render));ps.addEventListener('change',render);
 render();"""
 html=('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
- f'<title>2026 Prospect Ranks</title><style>{css}\n.wrap{{max-height:calc(100vh - 150px)}}.lvls{{display:inline-flex;gap:10px;align-items:center}}.lvls label{{display:inline-flex;gap:4px;align-items:center}}</style></head>\n<body><main>\n{nav}\n'
+ f'<title>2026 Prospect Ranks</title><style>{css}\n.wrap{{max-height:calc(100vh - 150px)}}.lvls{{display:inline-flex;gap:10px;align-items:center}}.lvls label{{display:inline-flex;gap:4px;align-items:center}}tr.few td{{font-style:italic;background:rgba(128,128,128,.10)}}.fewkey{{font-style:italic;background:rgba(128,128,128,.10);padding:1px 6px;border-radius:3px}}</style></head>\n<body><main>\n{nav}\n'
  '<h1>2026 Prospect Ranks</h1><p class="sub">Chance of MLB success from 2026 Low-A through Triple-A stats</p>\n'
  f'{explain}\n{ctrl}\n<div class="wrap dense"><table id="t"><thead><tr></tr></thead><tbody></tbody></table></div>\n{method}\n{foot}\n'
  f'</main><script>const D={json.dumps(D,ensure_ascii=False,separators=(",",":"))},C={json.dumps(C)};let key=10,dir=-1;\n{js}</script></body></html>\n')
