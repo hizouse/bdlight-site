@@ -18,6 +18,9 @@ PRE = [101, 192, 235, 1016, 1149, 1159, 1200, 1209, 4058, 5019, 1245, 1264, 1278
        1399, 492, 1466, 1467, 1482, 462, 577, 773, 1567, 1570, 1577, 1585, 530, 4305, 5284, 5382, 1602, 642, 683,
        1688, 4115, 622, 1013, 1059]
 PROT = {1001, 1399, 530, 1602, 622}
+# Trades after the poach draft: pin -> date in; TRADED_OUT: pins sent away.
+TRADED_IN = {491: 'Dec 8', 1647: 'Dec 8'}   # Andres Gimenez, Jacob Young
+TRADED_OUT = set()
 
 def rx(name, s):
     return json.loads(re.search(rf'const {name}=(\[.*?\]);', s, re.S).group(1))
@@ -34,15 +37,17 @@ PICKS = [dict(pin=int(a), name=b, to=int(c), frm=int(d), rd=int(e), pk=int(f)) f
 ADDED = [p for p in PICKS if p['to'] == TEAM]
 LOST = [p for p in PICKS if p['frm'] == TEAM and p['to'] != TEAM]
 ROSTER = [p for p in PRE if p not in {x['pin'] for x in LOST}] + [p['pin'] for p in ADDED if p['pin'] not in PRE]
+ROSTER = [p for p in ROSTER if p not in TRADED_OUT] + [p for p in TRADED_IN if p not in ROSTER]
 ADD = {p['pin']: p for p in ADDED}
 
 def status(pin):
     if pin in PROT: return 'Protected'
+    if pin in TRADED_IN: return f'Trade {TRADED_IN[pin]}'
     if pin in ADD: a = ADD[pin]; return f"Poached {a['rd']}.{a['pk']}"
     return 'Kept'
 
 def scls(pin):
-    return 'prot' if pin in PROT else 'add' if pin in ADD else ''
+    return 'prot' if pin in PROT else 'trd' if pin in TRADED_IN else 'add' if pin in ADD else ''
 
 # --- Scoresheet player list ------------------------------------------------
 SS = {int(r['SSBB']): r for r in csv.DictReader(open(f'{PROJ}/BL_Players_2026.tsv'), delimiter='\t') if r['SSBB']}
@@ -215,11 +220,11 @@ plist = lambda L, verb: ', '.join(f"{html.escape(p['name'])} ({p['rd']}.{p['pk']
 head = open(f'{SITE}/scoresheet_ft_hitters.html').read()
 head = head[:head.find('<body')].replace('<title>FT Hitters</title>', '<title>FT Team 18 Roster</title>')
 css = ('<style>/*roster*/.wrap{max-height:none}.rt td.l{text-align:left}.rt tbody tr:nth-child(even){background:none}'
-       '.rt tr.prot td{background:#a9dbb0!important}.rt tr.add td{background:#d6f0d6!important}.rt tr.alt td{color:var(--muted)}'
+       '.rt tr.prot td{background:#a9dbb0!important}.rt tr.add td{background:#d6f0d6!important}.rt tr.trd td{background:#cfe8fc!important}.rt tr.alt td{color:var(--muted)}'
        '.rt td.cf{color:#b45309;font-weight:700}.rt td.pos{color:#1a7f37}.rt td.neg{color:#b42318}.rt tr.sep td{border-top:2px solid var(--fg)}'
        '.rt td:nth-child(2){font-weight:600}.box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:.9rem;line-height:1.5}'
        'h2{font-size:1.05rem;margin:22px 0 8px}'
-       '@media (prefers-color-scheme:dark){.rt tr.prot td{background:#2c5a3a!important}.rt tr.add td{background:#1e3a27!important}.rt td.cf{color:#f5a524}}</style></head>')
+       '@media (prefers-color-scheme:dark){.rt tr.prot td{background:#2c5a3a!important}.rt tr.add td{background:#1e3a27!important}.rt tr.trd td{background:#1d3557!important}.rt td.cf{color:#f5a524}}</style></head>')
 head = head[:head.rfind('</head>')] + css
 nav = ('<nav><span class="lvl">SCORESHEET</span><a href="scoresheet.html">2027 Rankings</a><a href="scoresheet_defense.html">Defense</a>'
        '<a href="scoresheet_depth.html">Depth Charts</a><a href="scoresheet_nal_waivers.html">NAL</a><a href="scoresheet_ft.html" class="on">FT</a>'
@@ -230,8 +235,8 @@ body = f'''<body><main>
 {nav}
 <h1>FT Team 18 Roster (2027)</h1>
 <p class="sub">BL Final Table Team 18 after the poach draft: {len(ROSTER)} players ({nh} hitters, {len(PROWS)} pitchers). Hitter values are on the OR scale (OBP weight 1.4 by default; switch to 1.0 for plain OPS). <b>OR</b> = offensive rating; <b>TR</b> = total rating = OR + defense + stolen-base adjustments; <b>vR</b> and <b>vL</b> columns add the projected 2027 Scoresheet platoon adjustments against right- and left-handed pitchers.</p>
-<div class="box"><b>Poach draft.</b> Added: {plist(ADDED, 'from')}. Lost: {plist(LOST, 'to')}.<br>
-<span style="background:#a9dbb0;padding:0 4px">Darker green</span> = protected; <span style="background:#d6f0d6;padding:0 4px">light green</span> = poached; white = kept (unprotected, not taken).</div>
+<div class="box"><b>Poach draft.</b> Added: {plist(ADDED, 'from')}. Lost: {plist(LOST, 'to')}.{(' <b>Trades.</b> Acquired: ' + ', '.join(f"{html.escape(ssname(p))} ({d})" for p, d in TRADED_IN.items()) + '.' + (' Traded away: ' + ', '.join(html.escape(ssname(p)) for p in sorted(TRADED_OUT)) + '.' if TRADED_OUT else '')) if TRADED_IN or TRADED_OUT else ''}<br>
+<span style="background:#a9dbb0;padding:0 4px">Darker green</span> = protected; <span style="background:#d6f0d6;padding:0 4px">light green</span> = poached; <span style="background:#cfe8fc;padding:0 4px">light blue</span> = acquired by trade; white = kept (unprotected, not taken).</div>
 <div class="controls"><label class="chk"><input type="checkbox" id="bestonly"> Best line per player only</label><span class="seg" role="radiogroup" aria-label="OBP weight">OBP weight <label><input type="radio" name="w" value="1"> 1.0</label><label><input type="radio" name="w" value="1.4" checked> 1.4</label></span></div>
 <h2>Hitters</h2>
 <div class="wrap dense"><table class="rt" id="h"><thead><tr></tr></thead><tbody></tbody></table></div>
