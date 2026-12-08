@@ -6,7 +6,7 @@ The Rankings page (scoresheet.html) used to list only hitters Steamer600 project
 
 This added 106 hitters (117 lines; 651 → 768). 27 of them, mostly prospects, were also added to projections_h.html so that refresh_projections.py can match every Rankings row.
 
-The original range model code was not in the repo. These scripts rebuild it from the page's own numbers:
+The original range model code was not in the repo when this was built; it is now in `tools/bdl/ranges/` (Dec 7), and the 57 new lines whose refit range differed were reset to it. These scripts rebuild it from the page's own numbers:
 - **Range** (rngmodel.py, rng.py): refit per position on the existing lines (200+ innings, not at the ±.07 clip). Inputs are 2025–26 (DRS+FRV)/2 and errors per (innings + 500), plus CF share for OF. The fit's residual SD is about .01.
 - **Under 200 innings** (infield): 0.245 × (2026 range − average) plus the same runs and errors terms.
 - **Clip:** ±.07 of the 2026 Scoresheet range (BL_Players_2026.tsv).
