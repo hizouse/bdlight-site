@@ -55,3 +55,14 @@ Refresh order after `project2027.py`:
 3. `pitching/update_throws.py`, then `build_pitching_page.py . "<date>"`
 4. `pitching/patch_ft_era.py .` -> writes the new BDL ERA into the ERA* column of scoresheet_ft_pitchers.html and scoresheet_ft.html
    (verified against the previous csv in git HEAD; pitchers with no BDL line keep Steamer's ERA). Run it before committing the new csv.
+
+### Past defensive support (Dec 9, 2026)
+Adds a fourth term, Past def: +0.529 ERA per run/9 of the actual team defense behind the pitcher in 2024–26. It uses DRS without framing (rSZ removed), IP-weighted across his teams, with seasons weighted 3/4/5, shrunk as weighted runs / (weighted IP + 300). The reasoning: good fielders flatter his record, and Steamer doesn't fully remove that. Framing added nothing in the test.
+
+Refit coefficients:
+- Defense stage (2017-26): DRS projection −0.960, Steamer fielding +0.807, support +0.529.
+- Second stage: Stuff+ −0.0283, Location+ +0.0037, shrink −0.259.
+
+Backtest 2021-26: 1.0548 → 1.0539 (LOYO, better in 84%); walk-forward 1.0508 → 1.0497 (90%).
+
+`pitching/support_2027.csv` (by FanGraphs playerid) comes from `pitching/support2027.py`. That script needs the Project's pitching_era_study data: pit_team.pkl and features.T. Re-run it only when 2026 stats change. `apply_steamer_fld.py` reads the csv; pitchers with no 2024-26 MLB innings get 0, which is league average.
