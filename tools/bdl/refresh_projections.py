@@ -44,7 +44,8 @@ for r in D:
 assert not nomatch, nomatch
 D.sort(key=lambda r: -r[ix['Blend OPS']]); [r.__setitem__(ix['Rk'], i + 1) for i, r in enumerate(D)]
 h = h[:md.start(1)] + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + h[md.end(1):]
-h = re.sub(r'Built Nov \d+, 2026', f'Built {DAY}, 2026', h)
+h = re.sub(r'Built (Nov|Dec) \d+, 2026', f'Built {DAY}, 2026', h)
+h = re.sub(r'Last updated (Nov|Dec) \d+, 2026', f'Last updated {DAY}, 2026', h)
 open(f'{SITE}/projections_h.html', 'w').write(h)
 mv = pd.DataFrame(moved, columns=['Player', 'dBDL_OPS'])
 print(f'projections: {len(D)} rows, BDL OPS moved mean |%.4f| max %+.3f / %+.3f' % (mv.dBDL_OPS.abs().mean(), mv.dBDL_OPS.min(), mv.dBDL_OPS.max()))

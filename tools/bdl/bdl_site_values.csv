@@ -26,7 +26,7 @@ mlbam,Player,OBP,SLG
 527038,Wilmer Flores,0.295,0.355
 541645,Avisaíl García,0.281,0.352
 542194,Christian Bethancourt,0.257,0.357
-542208,Carlos Pérez,0.283,0.37
+542208,Carlos Pérez,0.291,0.388
 542303,Marcell Ozuna,0.318,0.397
 542364,Rafael Ortega,0.29,0.349
 542932,Jon Berti,0.3,0.335
@@ -102,11 +102,11 @@ mlbam,Player,OBP,SLG
 595909,Jake Cave,0.281,0.347
 595978,Austin Hedges,0.271,0.31
 596019,Francisco Lindor,0.337,0.455
-596103,Austin Slater,0.297,0.312
+596103,Austin Slater,0.3,0.315
 596115,Trevor Story,0.272,0.366
 596117,Garrett Stubbs,0.276,0.286
 596129,Daniel Vogelbach,0.308,0.386
-596142,Gary Sánchez,0.311,0.38
+596142,Gary Sánchez,0.313,0.374
 596146,Max Kepler,0.307,0.413
 600869,Jeimer Candelario,0.264,0.326
 602104,Ramón Urías,0.303,0.386
@@ -156,7 +156,7 @@ mlbam,Player,OBP,SLG
 621043,Carlos Correa,0.34,0.439
 621311,David Dahl,0.285,0.358
 621389,Ty Blach,0.29,0.365
-621438,Tyrone Taylor,0.305,0.409
+621438,Tyrone Taylor,0.305,0.404
 621439,Byron Buxton,0.322,0.486
 621458,Edwin Rios,0.279,0.352
 621466,DJ Stewart,0.298,0.35
@@ -189,7 +189,7 @@ mlbam,Player,OBP,SLG
 624513,Dom Nuñez,0.27,0.295
 624523,Riley Unroe,0.292,0.345
 624585,Jorge Soler,0.294,0.382
-624641,Edmundo Sosa,0.299,0.421
+624641,Edmundo Sosa,0.303,0.425
 628451,Andy Ibáñez,0.284,0.344
 630105,Jake Cronenworth,0.331,0.375
 640454,Matt Krook,0.303,0.378
@@ -198,7 +198,7 @@ mlbam,Player,OBP,SLG
 640492,José Azócar,0.279,0.318
 640902,Jhonny Pereda,0.311,0.327
 641313,Tim Anderson,0.277,0.316
-641343,Jake Bauers,0.35,0.431
+641343,Jake Bauers,0.357,0.434
 641355,Cody Bellinger,0.328,0.433
 641386,Ben Bowden,0.311,0.396
 641432,Willie Calhoun,0.313,0.386
@@ -237,7 +237,7 @@ mlbam,Player,OBP,SLG
 642851,Austin Wynns,0.258,0.313
 643217,Andrew Benintendi,0.303,0.404
 643265,Garrett Cooper,0.281,0.34
-643289,Mauricio Dubón,0.306,0.382
+643289,Mauricio Dubón,0.306,0.383
 643376,Danny Jansen,0.301,0.362
 643393,Tony Kemp,0.293,0.352
 643396,Isiah Kiner-Falefa,0.312,0.347
@@ -245,7 +245,7 @@ mlbam,Player,OBP,SLG
 643565,Mike Tauchman,0.322,0.372
 644433,Chadwick Tromp,0.242,0.285
 645277,Ozzie Albies,0.307,0.411
-645302,Victor Robles,0.313,0.363
+645302,Victor Robles,0.313,0.366
 645305,Ali Sánchez,0.271,0.313
 645444,Jose Herrera,0.296,0.308
 645801,Mike Ford,0.282,0.353
@@ -256,13 +256,13 @@ mlbam,Player,OBP,SLG
 647378,Andy Yerzy,0.268,0.327
 649557,Aledmys Díaz,0.282,0.352
 649966,Luis Urías,0.318,0.37
-650333,Luis Arraez,0.341,0.398
+650333,Luis Arraez,0.341,0.402
 650391,Eloy Jiménez,0.293,0.359
-650402,Gleyber Torres,0.341,0.368
+650402,Gleyber Torres,0.341,0.379
 650489,Willi Castro,0.323,0.42
 650490,Yandy Díaz,0.358,0.443
 650559,Bryan De La Cruz,0.3,0.387
-650859,Luis Rengifo,0.318,0.368
+650859,Luis Rengifo,0.313,0.363
 650907,René Pinto,0.268,0.362
 650968,Yohel Pozo,0.271,0.351
 651016,Matt Lloyd,0.287,0.339
@@ -286,7 +286,7 @@ mlbam,Player,OBP,SLG
 656627,Mark Kolozsvary,0.3,0.373
 656686,Corbin Martin,0.304,0.379
 656716,Zach McKinstry,0.313,0.366
-656775,Cedric Mullins,0.3,0.395
+656775,Cedric Mullins,0.291,0.383
 656811,Ryan O'Hearn,0.328,0.396
 656883,Jakson Reetz,0.287,0.357
 656896,Emmanuel Rivera,0.303,0.344
@@ -302,11 +302,11 @@ mlbam,Player,OBP,SLG
 657212,Evan Edwards,0.29,0.361
 657247,Brian O'Keefe,0.274,0.347
 657557,Paul DeJong,0.274,0.376
-657656,Ramón Laureano,0.319,0.427
+657656,Ramón Laureano,0.319,0.439
 657675,Rudy Martin Jr.,0.303,0.326
 657757,Gavin Sheets,0.315,0.402
 658668,Edward Olivares,0.297,0.356
-660162,Yoán Moncada,0.313,0.374
+660162,Yoán Moncada,0.31,0.37
 660271,Shohei Ohtani,0.382,0.555
 660613,Ronaldo Hernández,0.287,0.363
 660634,Yonny Hernández,0.305,0.323
@@ -325,7 +325,7 @@ mlbam,Player,OBP,SLG
 661388,William Contreras,0.352,0.455
 661531,Brian Serven,0.284,0.329
 661733,Max Burt,0.256,0.295
-662139,Daulton Varsho,0.298,0.417
+662139,Daulton Varsho,0.298,0.429
 663330,Jahmai Jones,0.32,0.427
 663368,Blake Perkins,0.307,0.346
 663445,James Nelson,0.292,0.365
@@ -341,7 +341,7 @@ mlbam,Player,OBP,SLG
 663604,Brandon Lockridge,0.303,0.324
 663609,Luken Baker,0.286,0.366
 663611,Nick Madrigal,0.327,0.343
-663616,Trevor Larnach,0.317,0.393
+663616,Trevor Larnach,0.312,0.389
 663624,Ryan Mountcastle,0.312,0.421
 663630,Ryan McKenna,0.294,0.367
 663647,Ke'Bryan Hayes,0.304,0.372
@@ -357,7 +357,7 @@ mlbam,Player,OBP,SLG
 663796,Coco Montes,0.28,0.334
 663837,Matt Vierling,0.312,0.407
 663853,Romy Gonzalez,0.311,0.4
-663886,Tyler Stephenson,0.325,0.405
+663886,Tyler Stephenson,0.327,0.409
 663897,Luke Williams,0.274,0.323
 663898,Brendan Rodgers,0.302,0.367
 663905,Travis Blankenhorn,0.275,0.367
@@ -367,7 +367,7 @@ mlbam,Player,OBP,SLG
 663979,Kyle Datres,0.288,0.345
 663993,Nathaniel Lowe,0.328,0.401
 664023,Ian Happ,0.334,0.425
-664034,Ty France,0.328,0.408
+664034,Ty France,0.323,0.403
 664040,Brandon Lowe,0.304,0.422
 664056,Harrison Bader,0.293,0.378
 664057,Andrew Stevenson,0.295,0.36
@@ -379,9 +379,9 @@ mlbam,Player,OBP,SLG
 664332,Moisés Gómez,0.278,0.347
 664670,Alejo Lopez,0.309,0.34
 664702,Myles Straw,0.318,0.365
-664728,Kyle Isbel,0.296,0.36
+664728,Kyle Isbel,0.293,0.357
 664731,P.J. Higgins,0.26,0.261
-664761,Alec Bohm,0.342,0.424
+664761,Alec Bohm,0.345,0.428
 664770,Nathan Lukes,0.323,0.373
 664774,LaMonte Wade Jr.,0.313,0.342
 664874,Seby Zavala,0.264,0.321
@@ -410,13 +410,13 @@ mlbam,Player,OBP,SLG
 665846,Jesús Bastidas,0.288,0.369
 665856,Jair Camargo,0.268,0.342
 665861,Sebastián Rivero,0.253,0.295
-665862,Jazz Chisholm Jr.,0.314,0.416
+665862,Jazz Chisholm Jr.,0.314,0.42
 665877,José Fermín,0.32,0.37
 665923,Esteury Ruiz,0.31,0.363
 665926,Andrés Giménez,0.3,0.369
 665953,Andrés Chaparro,0.309,0.422
 665966,Carlos Narváez,0.289,0.363
-665998,Ismael Munguia,0.314,0.345
+665998,Ismael Munguia,0.319,0.35
 666018,Jonathan Aranda,0.352,0.443
 666023,Freddy Fermin,0.29,0.347
 666126,Carlos Cortes,0.329,0.414
@@ -426,7 +426,7 @@ mlbam,Player,OBP,SLG
 666149,Tyler Fitzgerald,0.294,0.371
 666150,Dominic Fletcher,0.29,0.352
 666152,David Hamilton,0.304,0.363
-666158,Gavin Lux,0.33,0.376
+666158,Gavin Lux,0.332,0.38
 666160,Mickey Moniak,0.297,0.454
 666163,Ben Rortvedt,0.278,0.301
 666165,Blake Sabol,0.279,0.34
@@ -526,7 +526,7 @@ mlbam,Player,OBP,SLG
 669347,David Avitia,0.302,0.38
 669352,Bubba Thompson,0.285,0.348
 669357,Nolan Gorman,0.287,0.387
-669360,Trei Cruz,0.291,0.318
+669360,Trei Cruz,0.306,0.344
 669364,Xavier Edwards,0.344,0.372
 669369,Bryce Johnson,0.28,0.279
 669374,Keston Hiura,0.286,0.36
@@ -572,13 +572,13 @@ mlbam,Player,OBP,SLG
 670623,Isaac Paredes,0.338,0.413
 670712,Mike Brosseau,0.284,0.34
 670764,Taylor Walls,0.3,0.339
-670770,TJ Friedl,0.31,0.336
+670770,TJ Friedl,0.305,0.332
 670867,Kevin Maitan,0.302,0.384
 670868,Abrahan Gutierrez,0.289,0.35
 670869,Livan Soto,0.299,0.342
 670870,Yunior Severino,0.292,0.359
 671056,Iván Herrera,0.349,0.407
-671083,Buddy Kennedy,0.303,0.366
+671083,Buddy Kennedy,0.3,0.362
 671117,Darren Baker,0.294,0.318
 671155,Ivan Johnson,0.273,0.328
 671213,Triston Casas,0.32,0.402
@@ -590,7 +590,7 @@ mlbam,Player,OBP,SLG
 671284,Tim Elko,0.266,0.353
 671286,Johnathan Rodríguez,0.303,0.357
 671287,Phil Clarke,0.31,0.351
-671289,Tyler Freeman,0.343,0.392
+671289,Tyler Freeman,0.343,0.393
 671655,George Valera,0.293,0.366
 671732,Lawrence Butler,0.343,0.441
 671739,Michael Harris II,0.319,0.47
@@ -628,13 +628,13 @@ mlbam,Player,OBP,SLG
 672820,Lenyn Sosa,0.292,0.417
 672960,Kazuma Okamoto,0.305,0.423
 673237,Yainer Diaz,0.311,0.432
-673357,Luis Robert Jr.,0.308,0.426
+673357,Luis Robert Jr.,0.308,0.435
 673490,Ha-Seong Kim,0.308,0.352
-673548,Seiya Suzuki,0.347,0.451
+673548,Seiya Suzuki,0.342,0.445
 673901,Vaun Brown,0.286,0.358
 673945,Freuddy Batista,0.291,0.365
 673962,Josh Jung,0.323,0.407
-673995,Davis Wendzel,0.292,0.371
+673995,Davis Wendzel,0.295,0.367
 674441,Jacob Hurtubise,0.309,0.288
 674951,Nick Podkul,0.293,0.349
 674976,Griffin Lockwood-Powell,0.295,0.34
@@ -715,7 +715,7 @@ mlbam,Player,OBP,SLG
 677649,Ezequiel Duran,0.306,0.397
 677673,Imanol Vargas,0.301,0.369
 677800,Wilyer Abreu,0.336,0.478
-677870,Leo Jiménez,0.333,0.366
+677870,Leo Jiménez,0.33,0.356
 677941,Jordyn Adams,0.275,0.339
 677942,Blaze Alexander,0.333,0.401
 677943,Will Banfield,0.256,0.327
@@ -799,7 +799,7 @@ mlbam,Player,OBP,SLG
 680769,CJ Alexander,0.274,0.356
 680775,Jacob Campbell,0.293,0.366
 680776,Jarren Duran,0.301,0.418
-680777,Ryan Jeffers,0.343,0.442
+680777,Ryan Jeffers,0.348,0.446
 680779,Henry Davis,0.297,0.409
 680810,Quincy Hamilton,0.285,0.353
 680815,Damon Dues,0.309,0.37
@@ -866,7 +866,7 @@ mlbam,Player,OBP,SLG
 681623,Ronaiker Palma,0.301,0.349
 681624,Andy Pages,0.334,0.451
 681715,Heriberto Hernández,0.32,0.429
-681807,David Fry,0.29,0.366
+681807,David Fry,0.291,0.371
 681868,Ezequiel Pagan,0.292,0.366
 681879,Nick Lucky,0.295,0.358
 681909,Justin Dean,0.278,0.286
@@ -919,7 +919,7 @@ mlbam,Player,OBP,SLG
 682729,Jonatan Clase,0.299,0.358
 682732,Gabriel Moncada,0.3,0.378
 682765,Albert Feliz,0.288,0.39
-682774,Andrick Nava,0.302,0.382
+682774,Andrick Nava,0.299,0.376
 682775,Kervin Pichardo,0.294,0.363
 682793,Bryan Gonzalez,0.296,0.381
 682796,Eddinson Paulino,0.292,0.371
@@ -1020,7 +1020,7 @@ mlbam,Player,OBP,SLG
 685300,Grant Richardson,0.289,0.379
 685301,Matt Gorski,0.272,0.362
 685313,Elijah Dunham,0.288,0.363
-685332,Carlos Mendoza,0.316,0.336
+685332,Carlos Mendoza,0.319,0.341
 685337,Sergio Tapia,0.298,0.386
 685341,Ripken Reyes,0.303,0.331
 685382,Andrew Navigato,0.286,0.356
@@ -1028,7 +1028,7 @@ mlbam,Player,OBP,SLG
 685460,Andrew Miller,0.295,0.374
 685474,Felix Stevens,0.296,0.38
 685712,Geovanny Planchart,0.308,0.369
-685716,Nelson Quiroz,0.31,0.365
+685716,Nelson Quiroz,0.305,0.36
 685744,Kenedy Corona,0.285,0.335
 686196,Peter Burns,0.302,0.356
 686217,Sal Frelick,0.33,0.385
@@ -1091,7 +1091,7 @@ mlbam,Player,OBP,SLG
 687093,Vaughn Grissom,0.315,0.39
 687144,Corey Joyce,0.296,0.346
 687148,Adam Fogel,0.301,0.39
-687152,Darrien Miller,0.325,0.373
+687152,Darrien Miller,0.315,0.361
 687192,Cade Hunter,0.283,0.344
 687201,Kevin Kilpatrick Jr.,0.272,0.313
 687206,Tres Gonzalez,0.304,0.351
@@ -1310,7 +1310,7 @@ mlbam,Player,OBP,SLG
 691616,Hedbert Perez,0.292,0.385
 691620,Jeferson Quero,0.293,0.387
 691621,Jheremy Vargas,0.278,0.313
-691627,Ricardo Olivar,0.306,0.398
+691627,Ricardo Olivar,0.306,0.41
 691645,Jefrey De Los Santos,0.293,0.377
 691685,Jean Perez,0.285,0.364
 691701,Yeral Martinez,0.294,0.391

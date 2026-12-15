@@ -27,7 +27,7 @@ for r in recs:
     if r['kind'] == 'r' and x[qix['IP']] is not None and x[qix['IP']] < 100: r['rest'] += f", IP {x[qix['IP']]}"
 print('pitcher values changed', pmoved)
 # newly qualifying hitters (2.6+ or top 12 at a fielding position), with board name, 2026 fWAR if 2.0+, age on Nov 1 2026
-ADD = {'Casey Schmitt': ('', 27), 'Vinnie Pasquantino': ('', 29), 'Kody Clemens': (", '26 2.5", 30), 'Ryan Jeffers': (", '26 2.6", 29), 'Luke Adams': ('', 22)}
+ADD = {'Casey Schmitt': ('', 27), 'Vinnie Pasquantino': ('', 29), 'Kody Clemens': (", '26 2.5", 30), 'Ryan Jeffers': (", '26 2.6", 29), 'Luke Adams': ('', 22), 'Michael Massey': (", '26 2.3", 28)}
 onboard = {r['pin'] for r in recs}
 for pin, ls in L.items():
     if pin in onboard: continue
