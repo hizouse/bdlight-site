@@ -76,6 +76,7 @@ for f in ('scoresheet.html', 'scoresheet_ft_hitters.html'):
         r[ix['Rk']] = i + 1; pc[r[ix['Pos']]] = pc.get(r[ix['Pos']], 0) + 1; r[ix['Pos Rk']] = pc[r[ix['Pos']]]
     h = h[:md.start(1)] + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + h[md.end(1):]
     h = re.sub(r'Rankings built (Nov|Dec) \d+, 2026', f'Rankings built {DAY}, 2026', h); h = re.sub(r'Built (Nov|Dec) \d+, 2026', f'Built {DAY}, 2026', h)
+    h = re.sub(r'Last updated (Nov|Dec) \d+, 2026', f'Last updated {DAY}, 2026', h)
     open(f'{SITE}/{f}', 'w', encoding='utf-8').write(h); print(f, 'lines updated', n, 'of', len(D))
 for m, (o, s_) in newvals.items(): V.loc[V.mlbam == m, ['OBP', 'SLG']] = [o, s_]
 V.drop(columns='k').to_csv(f'{SITE}/tools/bdl/bdl_site_values.csv', index=False)
