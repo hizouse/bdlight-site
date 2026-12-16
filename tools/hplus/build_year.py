@@ -6,11 +6,11 @@ from base import load, names, SWING
 import dv as DV
 from scipy.stats import norm
 RAW = '/home/claude/proj/raw'
-def build(y):
+def build(y, minp=400):
     d = load(y)
     sv = pd.read_csv(f'{RAW}/sv_custom_{y}.csv', encoding='utf-8-sig').set_index('player_id')
     bt = pd.read_csv(f'{RAW}/sv_bat_{y}.csv', encoding='utf-8-sig').set_index('id')
-    S = pd.DataFrame({'pitches': d.groupby('batter').size()}); S = S[S.pitches >= 400]
+    S = pd.DataFrame({'pitches': d.groupby('batter').size()}); S = S[S.pitches >= minp]
     S['name'] = names(d).reindex(S.index); S['pool'] = (S.pitches >= 1000).astype(int)
     # decisions
     r = DV.dv2(d, xs=0.25, zs=0.125, x0=-2.0, z0=-1.0)
