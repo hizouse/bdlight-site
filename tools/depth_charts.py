@@ -118,7 +118,7 @@ def main():
     js = ("const sel=lg=>{document.querySelectorAll('.lg').forEach(s=>s.hidden=s.id!==lg);document.querySelectorAll('.lgtabs button').forEach(b=>b.classList.toggle('on',b.dataset.lg===lg));"
           "try{localStorage.setItem('dc_lg',lg)}catch(e){}};document.querySelectorAll('.lgtabs button').forEach(b=>b.addEventListener('click',()=>sel(b.dataset.lg)));"
           "let s0='AL';try{const s=localStorage.getItem('dc_lg');if(s==='NL')s0=s}catch(e){}sel(s0);")
-    page = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    page = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f'<title>MLB Depth Charts</title><style>{css}</style></head>\n<body><main>\n{nav}\n'
             '<h1>2027 MLB Depth Charts</h1>'
             f'<p class="sub">Rotations, bullpen roles, lineups, benches, and injured lists for all 30 teams, from FanGraphs RosterResource · as of {asof_txt}</p>\n'

@@ -14,7 +14,7 @@ R = [('K%', 60, '53', '69', '128', ''), ('SwStr%', 65, '(23)', '—', '192', 'ro
 rel = lambda n, m: f'{100 * n / (n + m):.0f}%'
 rows = ''.join(f'<tr><td>{s}</td><td class="num"><b>{m}</b></td><td class="num">{a}</td><td class="num">{b}</td><td class="num">{c}</td>'
                + ''.join(f'<td class="num">{rel(n, m)}</td>' for n in (50, 150, 400)) + f'<td>{note}</td></tr>' for s, m, a, b, c, note in R)
-html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stabilization Points</title><style>{css}
 table.st{{border-collapse:collapse;margin:10px 0 18px;font-size:.9rem}} table.st th,table.st td{{padding:5px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}}
 table.st td.num,table.st th.num{{text-align:right;font-variant-numeric:tabular-nums}} .narrow{{max-width:900px}} .indent{{margin-left:32px;margin-right:16px}} .narrow p{{line-height:1.5}}</style></head><body>

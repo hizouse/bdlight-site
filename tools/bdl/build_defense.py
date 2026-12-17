@@ -33,7 +33,7 @@ css = re.sub(r'[^{}]*nth-child[^{}]*\{[^{}]*\}', '', css); css = css.replace('#t
 css += '.t th:nth-child(1),.t td:nth-child(1){position:sticky;left:0;width:48px;min-width:48px;max-width:48px;z-index:1;background:var(--bg)}.t th:nth-child(2),.t td:nth-child(2){position:sticky;left:48px;min-width:170px;z-index:1;text-align:left;background:var(--bg);box-shadow:inset -1px 0 0 var(--line)}.t thead th:nth-child(1),.t thead th:nth-child(2){z-index:3;background:var(--head)}.t tbody tr:nth-child(even){background:var(--row)}.t tbody tr:nth-child(even) td:nth-child(1),.t tbody tr:nth-child(even) td:nth-child(2){background:var(--row)}'
 css += 'td.cf{color:#b45309;font-weight:700}@media (prefers-color-scheme:dark){td.cf{color:#f5a524}}h2{font-size:1.15rem;margin:26px 0 8px}.wrap{max-height:80vh}'
 html = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scoresheet 2027 Defense Projections</title><style>{css}</style></head>
 <body><main>
 {nav}

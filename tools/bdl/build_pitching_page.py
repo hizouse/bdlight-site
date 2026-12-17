@@ -49,7 +49,7 @@ nav = re.search(r'<nav>.*?</nav>', hp).group(0).replace('class="on"', 'class=""'
 teams = sorted({r[2] for r in rows if r[2]})
 best, worst = TD[0], TD[-1]
 html = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BDL 2027 Pitcher Projections</title><style>{css}</style></head>
 <body><main>
 {nav}
