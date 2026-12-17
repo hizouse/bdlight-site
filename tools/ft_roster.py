@@ -229,7 +229,7 @@ css = ('<style>/*roster*/.wrap{max-height:none}.rt td.l{text-align:left}.rt tbod
 head = head[:head.rfind('</head>')] + css
 nav = ('<nav><span class="lvl">SCORESHEET</span><a href="scoresheet.html">2027 Rankings</a><a href="scoresheet_defense.html">Defense</a>'
        '<a href="scoresheet_depth.html">Depth Charts</a><a href="scoresheet_nal_waivers.html">NAL</a><a href="scoresheet_ft.html" class="on">FT</a>'
-       '<a class="jump" href="index.html">MLB &rarr;</a><a href="aaa.html">Minors &rarr;</a></nav>'
+       '<a class="jump" href="index.html">MLB &rarr;</a><a href="aaa.html">Minors &rarr;</a><a href="index.html" title="BDL home" style="padding:2px 0 4px 10px;border:0;line-height:0"><img src="/bdl-logo.svg" alt="BDL home" width="42" height="42"></a></nav>'
        '<div class="subnav"><span class="lvl">FT</span><a href="scoresheet_ft.html" class="on">Team 18 Roster</a>'
        '<a href="scoresheet_ft_poach.html">Poach Draft</a></div>')
 body = f'''<body><main>

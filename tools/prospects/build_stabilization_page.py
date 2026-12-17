@@ -5,7 +5,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 css = re.search(r'<style>(.*?)</style>', (ROOT / 'aaa.html').read_text(), re.S).group(1)
 nav = ('<nav><span class="lvl">MINORS</span><a href="aaa.html" class="">AAA Overview</a><a href="aaa_decisions.html" class="">AAA Decisions</a>'
        '<a href="aaa_contact.html" class="">AAA Contact</a><a href="aaa_power.html" class="">AAA Power</a><a href="minors_prospects.html" class="on">Prospect Ranks</a>'
-       '<a class="jump" href="index.html">MLB &rarr;</a><a href="scoresheet.html">Scoresheet &rarr;</a></nav>')
+       '<a class="jump" href="index.html">MLB &rarr;</a><a href="scoresheet.html">Scoresheet &rarr;</a><a href="index.html" title="BDL home" style="padding:2px 0 4px 10px;border:0;line-height:0"><img src="/bdl-logo.svg" alt="BDL home" width="42" height="42"></a></nav>')
 # stat, used, noise-math, halves, season-to-season ceiling, note
 R = [('K%', 60, '53', '69', '128', ''), ('SwStr%', 65, '(23)', '—', '192', 'rough: counted per pitch, and pitches within a plate appearance aren\'t independent, so the noise math runs low'),
      ('FB%', 95, '95', '—', '220', ''), ('GB%', 100, '102', '—', '197', ''), ('BB%', 120, '108', '150', '232', ''),
